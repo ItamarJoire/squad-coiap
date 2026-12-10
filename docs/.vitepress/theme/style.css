@@ -1,0 +1,300 @@
+/*
+ * DS interno da DAFN (padrão Login Universal / CASA) aplicado ao tema padrão do VitePress.
+ *
+ * 1. Fonte Rawline
+ * 2. Tokens do DS (mesmos nomes do componentes-react-dafn)
+ * 3. Tokens do DS ligados às variáveis do VitePress
+ * 4. Estilos usados nas páginas (abertura, grade de exemplos, teclas)
+ *
+ * Layout, cabeçalho, menu lateral, espaçamentos e títulos seguem o tema
+ * padrão do VitePress. Aqui só entram cores, fonte e classes próprias.
+ *
+ * Diferença em relação ao app React: lá o :root usa font-size 62,5% (1rem = 10px).
+ * O VitePress conta com 1rem = 16px, então aqui os tamanhos de fonte estão em px.
+ */
+
+/* 1. Fonte Rawline (arquivos em docs/public/fonts) ------------------------- */
+@font-face { font-family: 'Rawline'; font-weight: 300; font-style: normal; font-display: swap; src: url('/fonts/rawline-300.ttf') format('truetype'); }
+@font-face { font-family: 'Rawline'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/rawline-400.ttf') format('truetype'); }
+@font-face { font-family: 'Rawline'; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/rawline-400i.ttf') format('truetype'); }
+@font-face { font-family: 'Rawline'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/rawline-500.ttf') format('truetype'); }
+@font-face { font-family: 'Rawline'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/rawline-600.ttf') format('truetype'); }
+@font-face { font-family: 'Rawline'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/rawline-700.ttf') format('truetype'); }
+
+/* 2. Tokens do DS interno --------------------------------------------------- */
+:root {
+  /* Superfícies (mudam no modo escuro: prefira estas) */
+  --bg: #fff;
+  --surface: var(--white);
+  --surface-text: var(--gray-90);
+  --surface-muted: var(--gray-5);
+  --text-muted: var(--gray-60);
+  --border: var(--gray-10);
+  --border-strong: var(--gray-30);
+
+  /* Cinzas */
+  --white: #fff;
+  --gray-90: #1b1b1b;
+  --gray-85: #272727;
+  --gray-80-main: #333;
+  --gray-75: #3a3a3a;
+  --gray-70: #555;
+  --gray-60: #636363;
+  --gray-50: #757575;
+  --gray-40: #888;
+  --gray-30: #adadad;
+  --gray-20: #ccc;
+  --gray-10: #e6e6e6;
+  --gray-5: #f0f0f0;
+  --gray-4: #f3f3f3;
+  --gray-3: #f6f6f6;
+  --gray-2: #f8f8f8;
+  --gray-1: #fcfcfc;
+
+  /* Primária (azul do Login Universal) */
+  --blue-warm-vivid-90: #071d41;
+  --blue-warm-vivid-80: #0c326f;
+  --blue-warm-vivid-70-main: #1351b4;
+  --blue-warm-vivid-60: #155bcb;
+  --blue-warm-vivid-50: #2670e8;
+  --blue-warm-vivid-40: #5992ed;
+  --blue-warm-vivid-30: #81aefc;
+  --blue-warm-vivid-20: #adcdff;
+  --blue-warm-vivid-10: #d4e5ff;
+  --blue-warm-vivid-5: #edf5ff;
+
+  /* Sucesso */
+  --green-cool-vivid-80: #19311e;
+  --green-cool-vivid-70: #154c21;
+  --green-cool-vivid-60: #216e1f;
+  --green-cool-vivid-50-main: #168821;
+  --green-cool-vivid-40: #00a91c;
+  --green-cool-vivid-30: #21c834;
+  --green-cool-vivid-20: #70e17b;
+  --green-cool-vivid-10: #70e17b;
+  --green-cool-vivid-5-alternative: #e3f5e1;
+
+  /* Alerta */
+  --yellow-vivid-80: #422d19;
+  --yellow-vivid-70: #5c4809;
+  --yellow-vivid-60: #776017;
+  --yellow-vivid-50: #947100;
+  --yellow-vivid-40: #b38c00;
+  --yellow-vivid-30: #ddaa01;
+  --yellow-vivid-20-main: #ffcd07;
+  --yellow-vivid-10: #fee685;
+  --yellow-vivid-5-alternative: #fff5c2;
+
+  /* Erro */
+  --red-vivid-80: #5c1111;
+  --red-vivid-70: #8b0a03;
+  --red-vivid-60: #b50909;
+  --red-vivid-50-main: #e52207;
+  --red-vivid-40: #fb5a47;
+  --red-vivid-30: #ff8d7b;
+  --red-vivid-20: #fdb8ae;
+  --red-vivid-10-alternative: #fde0db;
+  --red-vivid-5: #fff3f2;
+
+  /* Tipografia */
+  --rawline: 'Rawline', 'Raleway', sans-serif;
+  --font-family-base: var(--rawline);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+
+  --font-line-height-low: 1.15;
+  --font-line-height-medium: 1.45;
+  --font-line-height-high: 1.85;
+
+  /* Escala do DS (razão 1,2 sobre 14px), arredondada para pixels inteiros */
+  --font-size-scale-down-03: 10px;
+  --font-size-scale-down-02: 11px;
+  --font-size-scale-down-01: 12px;
+  --font-size-scale-base: 14px;
+  --font-size-scale-up-01: 16px;
+  --font-size-scale-up-02: 20px;
+  --font-size-scale-up-03: 24px;
+  --font-size-scale-up-04: 28px;
+  --font-size-scale-up-05: 36px;
+  --font-size-scale-up-06: 40px;
+  --font-size-scale-up-07: 48px;
+
+  --transition-fast: 0.2s ease;
+}
+
+/* O VitePress liga o modo escuro com a classe .dark no <html>
+   (no app React é data-theme="dark"). */
+.dark {
+  --bg: var(--gray-90);
+  --surface: var(--bg);
+  --surface-text: var(--gray-5);
+  --surface-muted: var(--gray-85);
+  --text-muted: var(--gray-30);
+  --border: var(--gray-75);
+  --border-strong: var(--gray-70);
+}
+
+/* 3. DS → variáveis do VitePress ------------------------------------------ */
+:root {
+  --vp-font-family-base: var(--font-family-base);
+
+  --vp-c-brand-1: var(--blue-warm-vivid-70-main);
+  --vp-c-brand-2: var(--blue-warm-vivid-60);
+  --vp-c-brand-3: var(--blue-warm-vivid-70-main);
+  --vp-c-brand-soft: var(--blue-warm-vivid-5);
+
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--surface-muted);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface-muted);
+
+  --vp-c-text-1: var(--surface-text);
+  --vp-c-text-2: var(--text-muted);
+  --vp-c-text-3: var(--gray-50);
+
+  --vp-c-divider: var(--border);
+  --vp-c-border: var(--border-strong);
+  --vp-c-gutter: var(--border);
+
+  /* Botões: primário azul cheio, secundário contornado (pílula do DS) */
+  --vp-button-brand-bg: var(--blue-warm-vivid-70-main);
+  --vp-button-brand-hover-bg: var(--blue-warm-vivid-80);
+  --vp-button-brand-active-bg: var(--blue-warm-vivid-90);
+  --vp-button-alt-bg: var(--surface);
+  --vp-button-alt-text: var(--blue-warm-vivid-70-main);
+  --vp-button-alt-border: var(--blue-warm-vivid-70-main);
+  --vp-button-alt-hover-bg: var(--blue-warm-vivid-5);
+  --vp-button-alt-hover-text: var(--blue-warm-vivid-70-main);
+  --vp-button-alt-hover-border: var(--blue-warm-vivid-70-main);
+  --vp-button-alt-active-bg: var(--blue-warm-vivid-10);
+  --vp-button-alt-active-text: var(--blue-warm-vivid-70-main);
+  --vp-button-alt-active-border: var(--blue-warm-vivid-70-main);
+
+  --vp-home-hero-name-color: var(--blue-warm-vivid-70-main);
+
+  /* Código */
+  --vp-code-bg: var(--surface-muted);
+  --vp-code-color: var(--blue-warm-vivid-80);
+  --vp-code-block-bg: var(--gray-3);
+
+  /* Avisos (equivalentes ao Message do DS) */
+  --vp-custom-block-info-bg: var(--blue-warm-vivid-5);
+  --vp-custom-block-info-border: var(--blue-warm-vivid-70-main);
+  --vp-custom-block-info-text: var(--surface-text);
+  --vp-custom-block-note-bg: var(--blue-warm-vivid-5);
+  --vp-custom-block-note-border: var(--blue-warm-vivid-70-main);
+  --vp-custom-block-tip-bg: var(--green-cool-vivid-5-alternative);
+  --vp-custom-block-tip-border: var(--green-cool-vivid-50-main);
+  --vp-custom-block-tip-text: var(--surface-text);
+  --vp-custom-block-warning-bg: var(--yellow-vivid-5-alternative);
+  --vp-custom-block-warning-border: var(--yellow-vivid-40);
+  --vp-custom-block-warning-text: var(--surface-text);
+  --vp-custom-block-danger-bg: var(--red-vivid-5);
+  --vp-custom-block-danger-border: var(--red-vivid-50-main);
+  --vp-custom-block-danger-text: var(--surface-text);
+}
+
+.dark {
+  /* No escuro o azul de links e destaques é o 30, como no app */
+  --vp-c-brand-1: var(--blue-warm-vivid-30);
+  --vp-c-brand-2: var(--blue-warm-vivid-20);
+  --vp-c-brand-soft: rgba(129, 174, 252, 0.16);
+
+  --vp-c-text-3: var(--gray-40);
+
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-text: var(--blue-warm-vivid-30);
+  --vp-button-alt-border: var(--blue-warm-vivid-30);
+  --vp-button-alt-hover-bg: var(--surface-muted);
+  --vp-button-alt-hover-text: var(--blue-warm-vivid-30);
+  --vp-button-alt-hover-border: var(--blue-warm-vivid-30);
+  --vp-button-alt-active-bg: var(--surface-muted);
+  --vp-button-alt-active-text: var(--blue-warm-vivid-30);
+  --vp-button-alt-active-border: var(--blue-warm-vivid-30);
+
+  --vp-home-hero-name-color: var(--blue-warm-vivid-30);
+
+  --vp-code-color: var(--blue-warm-vivid-20);
+  --vp-code-block-bg: var(--gray-85);
+
+  --vp-custom-block-info-bg: rgba(129, 174, 252, 0.1);
+  --vp-custom-block-info-border: var(--blue-warm-vivid-30);
+  --vp-custom-block-note-bg: rgba(129, 174, 252, 0.1);
+  --vp-custom-block-note-border: var(--blue-warm-vivid-30);
+  --vp-custom-block-tip-bg: rgba(33, 200, 52, 0.1);
+  --vp-custom-block-tip-border: var(--green-cool-vivid-30);
+  --vp-custom-block-warning-bg: rgba(255, 205, 7, 0.1);
+  --vp-custom-block-warning-border: var(--yellow-vivid-20-main);
+  --vp-custom-block-danger-bg: rgba(251, 90, 71, 0.1);
+  --vp-custom-block-danger-border: var(--red-vivid-40);
+}
+
+/* 4. Estilos usados nas páginas ------------------------------------------- */
+
+/* Parágrafo de abertura logo abaixo do h1 */
+.vp-doc .lead {
+  font-size: var(--font-size-scale-up-02);
+  line-height: var(--font-line-height-medium);
+  color: var(--vp-c-text-2);
+}
+
+/* Grade de exemplos lado a lado (usada com <AvatarExemplo />) */
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 16px 0;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .exemplos-titulo {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-scale-down-01);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--font-line-height-low);
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 575px) {
+  .exemplos {
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .exemplos img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Teclas (ex.: <kbd>Ctrl</kbd> + <kbd>D</kbd>) */
+.vp-doc kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--vp-c-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--font-size-scale-down-01);
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+/* Botão de tema com o ícone de contraste do padrão gov.br
+   (Font Awesome "circle-half-stroke", antigo "fa-adjust"), igual nos dois modos. */
+.VPSwitchAppearance .vpi-sun,
+.VPSwitchAppearance .vpi-moon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M448 256c0-106-86-192-192-192v384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0z'/%3E%3C/svg%3E");
+}
