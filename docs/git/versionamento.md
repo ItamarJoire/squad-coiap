@@ -123,7 +123,7 @@ Use só as seções que tiverem itens. A data é no formato `aaaa-mm-dd`.
 
 ## Como configurar no GitLab
 
-Em **Settings › Repository › Protected tags**, proteja `v*` com **Allowed to create: Maintainers**. Assim, só o responsável técnico cria tags de versão.
+Em **Settings › Repository › Protected tags**, proteja `v*` com **Allowed to create: Maintainers**. Assim, só o responsável técnico cria tags de versão. O [script de criação](/repositorio/estrutura#criar-com-o-script) já faz isso.
 
 ## Conferência
 
