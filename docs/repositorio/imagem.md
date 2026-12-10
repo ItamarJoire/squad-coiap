@@ -41,7 +41,7 @@ Se o front-end usa o DS interno, o avatar é o interno. Se usa o padrão gov.br,
 - Nome composto vira iniciais: `modelo-padrao-repositorio` vira **MPR**.
 - Uma palavra só vira abreviação: Catálogo vira **CAT**.
 - Não repita "DAFN" na sigla: ela já está na faixa.
-- Front-end e API do mesmo sistema usam o mesmo avatar.
+- O subgrupo do sistema, o front-end e a API usam o mesmo avatar (veja a [estrutura no GitLab](./estrutura)).
 
 ## Como gerar o avatar no Figma
 
@@ -76,6 +76,6 @@ Use o menu do arquivo › **Duplicate to your drafts** e faça os passos na sua 
 
 - O tipo está certo (interno ou externo).
 - A sigla tem até 5 letras, em maiúsculas, sem "DAFN".
-- Front-end e API do sistema estão com o mesmo avatar.
+- Subgrupo, front-end e API do sistema estão com o mesmo avatar.
 - O PNG saiu do modelo do Figma, sem mudar cores, digital, fonte ou faixa.
 - O avatar foi salvo em **Settings › General › Project avatar**.

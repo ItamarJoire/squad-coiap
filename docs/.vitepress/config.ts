@@ -14,22 +14,37 @@ export default defineConfig({
     logo: { light: '/logo-digital.svg', dark: '/logo-digital-escuro.svg', alt: '' },
     siteTitle: nome,
 
-    nav: [{ text: 'Padrão de repositório', link: '/repositorio/imagem', activeMatch: '^/repositorio/' }],
-
-    sidebar: {
-      '/repositorio/': [
-        {
-          text: 'Padrão de repositório',
-          items: [{ text: 'Imagem do repositório', link: '/repositorio/imagem' }]
-        }
-      ]
-    },
+    // A mesma barra lateral em todas as páginas, com as seções em ordem de uso.
+    // Com "collapsed" definido, o grupo ganha a seta para abrir e fechar. false = começa aberto.
+    sidebar: [
+      {
+        text: 'Criando repositório',
+        collapsed: false,
+        items: [
+          { text: 'Estrutura no GitLab', link: '/repositorio/estrutura' },
+          { text: 'Documentação', link: '/repositorio/documentacao' },
+          { text: 'Wiki', link: '/repositorio/wiki' },
+          { text: 'Imagem do repositório', link: '/repositorio/imagem' }
+        ]
+      },
+      {
+        text: 'Fluxo no Git',
+        collapsed: false,
+        items: [
+          { text: 'Branches', link: '/git/branches' },
+          { text: 'Commits', link: '/git/commits' },
+          { text: 'Merge requests', link: '/git/merge-requests' },
+          { text: 'Versionamento', link: '/git/versionamento' }
+        ]
+      }
+    ],
 
     search: {
       provider: 'local',
       options: {
         translations: {
-          button: { buttonText: 'Buscar', buttonAriaLabel: 'Buscar na documentação' },
+          // Mesmo texto do campo de busca do gov.br
+          button: { buttonText: 'O que você procura?', buttonAriaLabel: 'Buscar na documentação' },
           modal: {
             displayDetails: 'Mostrar detalhes',
             resetButtonTitle: 'Limpar busca',

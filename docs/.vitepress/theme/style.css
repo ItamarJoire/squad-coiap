@@ -14,12 +14,48 @@
  */
 
 /* 1. Fonte Rawline (arquivos em docs/public/fonts) ------------------------- */
-@font-face { font-family: 'Rawline'; font-weight: 300; font-style: normal; font-display: swap; src: url('/fonts/rawline-300.ttf') format('truetype'); }
-@font-face { font-family: 'Rawline'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/rawline-400.ttf') format('truetype'); }
-@font-face { font-family: 'Rawline'; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/rawline-400i.ttf') format('truetype'); }
-@font-face { font-family: 'Rawline'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/rawline-500.ttf') format('truetype'); }
-@font-face { font-family: 'Rawline'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/rawline-600.ttf') format('truetype'); }
-@font-face { font-family: 'Rawline'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/rawline-700.ttf') format('truetype'); }
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/rawline-300.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/rawline-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url('/fonts/rawline-400i.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/rawline-500.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/rawline-600.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Rawline';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/rawline-700.ttf') format('truetype');
+}
 
 /* 2. Tokens do DS interno --------------------------------------------------- */
 :root {
@@ -297,4 +333,198 @@
 .VPSwitchAppearance .vpi-sun,
 .VPSwitchAppearance .vpi-moon {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M448 256c0-106-86-192-192-192v384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0z'/%3E%3C/svg%3E");
+}
+
+/* Só o ícone, sem o trilho e a bolinha do switch. Seletores com duas classes
+   para vencer os estilos "scoped" do VitePress. */
+.VPSwitch.VPSwitchAppearance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.VPSwitch.VPSwitchAppearance:hover {
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPSwitch.VPSwitchAppearance:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.VPSwitch.VPSwitchAppearance .check {
+  position: static;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transform: none !important;
+}
+
+.VPSwitch.VPSwitchAppearance .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.VPSwitch.VPSwitchAppearance .icon [class^='vpi-'] {
+  top: 0;
+  inset-inline-start: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--vp-c-brand-1);
+  transition:
+    color 0.25s,
+    transform 0.25s !important;
+}
+
+/* No modo escuro o ícone gira: a metade preenchida troca de lado. */
+.dark .VPSwitch.VPSwitchAppearance .icon [class^='vpi-'] {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPSwitch.VPSwitchAppearance .icon [class^='vpi-'] {
+    transition: none !important;
+  }
+}
+
+/* 5. Ícones em azul ---------------------------------------------------------
+   Azul primário do DS: 70 no claro e 30 no escuro (via --vp-c-brand-1).
+   Seletores com duas classes para vencer os estilos "scoped" do VitePress. */
+
+/* Menu "⋯" e menu hambúrguer do cabeçalho */
+.VPNavBarExtra .button .icon,
+.VPNavBarExtra:hover .button .icon {
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavBarHamburger .container > span {
+  background-color: var(--vp-c-brand-1);
+}
+
+.VPNavBarHamburger.active:hover .container > span {
+  background-color: var(--vp-c-brand-2);
+}
+
+/* Botão "Menu" da barra lateral no celular */
+.VPLocalNav .menu .menu-icon {
+  color: var(--vp-c-brand-1);
+}
+
+/* Seta para abrir e fechar os grupos da barra lateral */
+.VPSidebarItem .item .caret,
+.VPSidebarItem .item:hover .caret,
+.VPSidebarItem .item:hover .caret:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* Ícones dentro da janela de busca */
+.VPLocalSearchBox .local-search-icon {
+  color: var(--vp-c-brand-1);
+}
+
+/* 6. Busca no padrão gov.br ------------------------------------------------
+   Campo em pílula, fundo cinza claro, texto "O que você procura?" em itálico
+   e a lupa azul à direita. Sem a dica de atalho (Ctrl K), que o gov.br não usa.
+   No celular vira só o botão redondo com a lupa. */
+.VPNavBarSearch .VPNavBarSearchButton {
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--vp-c-brand-1);
+  transition: background-color var(--transition-fast);
+}
+
+.VPNavBarSearch .VPNavBarSearchButton:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+.VPNavBarSearch .VPNavBarSearchButton:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.VPNavBarSearch .VPNavBarSearchButton .vpi-search {
+  width: 0.375rem;
+  height: 0.975rem;
+  color: var(--vp-c-brand-1);
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarSearch .VPNavBarSearchButton {
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: clamp(14rem, 26vw, 22rem);
+    height: 2.5rem;
+    padding: 0 0.5rem 0 1rem;
+    border-radius: 100em;
+    background-color: var(--gray-2);
+    font-size: var(--font-size-scale-up-01);
+    line-height: 1;
+  }
+
+  .VPNavBarSearch .VPNavBarSearchButton:hover {
+    background-color: var(--blue-warm-vivid-5);
+  }
+
+  /* Texto à esquerda, lupa à direita */
+  .VPNavBarSearch .VPNavBarSearchButton .text {
+    order: 1;
+    overflow: hidden;
+    font-size: var(--font-size-scale-base);
+    font-style: italic;
+    color: var(--text-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .VPNavBarSearch .VPNavBarSearchButton .vpi-search {
+    order: 2;
+    flex-shrink: 0;
+    box-sizing: content-box;
+    padding: 0.5rem;
+    border-radius: 50%;
+  }
+
+  .VPNavBarSearch .VPNavBarSearchButton .keys {
+    display: none;
+  }
+
+  .dark .VPNavBarSearch .VPNavBarSearchButton {
+    background-color: var(--gray-85);
+  }
+
+  .dark .VPNavBarSearch .VPNavBarSearchButton:hover {
+    background-color: var(--gray-80-main);
+  }
+}
+
+/* Campo da janela de busca também em pílula */
+.VPLocalSearchBox .search-bar {
+  border-color: transparent;
+  border-radius: 100em;
+  background-color: var(--gray-2);
+}
+
+.dark .VPLocalSearchBox .search-bar {
+  background-color: var(--gray-85);
+}
+
+.VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--vp-c-brand-1);
+}
+
+.VPLocalSearchBox .search-input::placeholder {
+  font-style: italic;
+  color: var(--text-muted);
 }
