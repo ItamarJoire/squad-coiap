@@ -74,8 +74,12 @@ Use o menu do arquivo › **Duplicate to your drafts** e faça os passos na sua 
 
 ## Conferência
 
+<Conferencia>
+
 - O tipo está certo (interno ou externo).
 - A sigla tem até 5 letras, em maiúsculas, sem "DAFN".
 - Subgrupo, front-end e API do sistema estão com o mesmo avatar.
 - O PNG saiu do modelo do Figma, sem mudar cores, digital, fonte ou faixa.
 - O avatar foi salvo em **Settings › General › Project avatar**.
+
+</Conferencia>

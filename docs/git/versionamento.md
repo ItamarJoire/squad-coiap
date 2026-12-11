@@ -127,9 +127,13 @@ Em **Settings › Repository › Protected tags**, proteja `v*` com **Allowed to
 
 ## Conferência
 
+<Conferencia>
+
 - O número segue os commits desde a última tag.
 - Arquivo do projeto, badge, CHANGELOG e tag mostram o mesmo número.
 - O CHANGELOG diz a versão mínima da API, se o front-end depender dela.
 - A tag foi criada em `main`, depois do merge.
 - A release no GitLab tem as notas da versão.
 - A Wiki está atualizada, se a versão mudou algo descrito nela.
+
+</Conferencia>

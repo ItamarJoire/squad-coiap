@@ -9,16 +9,17 @@
  * - tags v* protegidas (só Maintainers criam);
  * - opções de merge request (merge commit, squash sugerido, apagar a branch
  *   depois do merge, threads resolvidas antes do merge);
+ * - README no modelo da documentação, já com o nome do sistema e os links;
  * - modelo de descrição de merge request em .gitlab/merge_request_templates;
  * - Wiki ligada só na API;
  * - avatar no subgrupo e nos dois projetos (opcional).
  *
  * Uso (PowerShell):
  *   $env:GITLAB_TOKEN = "<token>"
- *   node criar-sistema.mjs --nome "Meu Certificado" --avatar .\avatar-mc.png
+ *   node criar-sistema.mjs --nome "Meu Sistema" --avatar .\avatar.png
  *
  * Uso (Bash):
- *   GITLAB_TOKEN=<token> node criar-sistema.mjs --nome "Meu Certificado" --avatar ./avatar-mc.png
+ *   GITLAB_TOKEN=<token> node criar-sistema.mjs --nome "Meu Sistema" --avatar ./avatar.png
  *
  * Opções:
  *   --nome      Nome do sistema, como aparece no GitLab (obrigatório)
@@ -80,6 +81,327 @@ Refs #<número da issue>
 - [ ] Descrevi acima a mudança de banco, se houver
 `
 
+// Modelos de README, iguais aos de docs/repositorio/documentacao.md. Se mudar lá, atualize aqui.
+const MODELO_README_FRONT = `# <Nome do sistema> (<SIGLA>): front-end
+
+> <Uma frase: o que o sistema faz e para quem.>
+
+![Versão](https://badgen.net/badge/Versao/v1.0.0/orange?icon=gitlab)
+
+| | |
+|---|---|
+| **Área responsável** | DAFN / <coordenação> |
+| **Responsável técnico** | <Nome> (<e-mail>) |
+| **Dono do produto** | <Nome> (<e-mail>) |
+| **Situação** | Em desenvolvimento / Em homologação / Em produção |
+| **API** | [<sistema>-api](https://git.iti.gov.br/dafn/<sistema>/<sistema>-api) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/<sistema>/<sistema>-api/-/wikis/home) |
+
+---
+
+## Sumário
+
+- [Visão geral](#visão-geral)
+- [Setup rápido](#setup-rápido)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Documentação complementar](#documentação-complementar)
+- [Suporte](#suporte)
+
+---
+
+## Visão geral
+
+<!-- 1 parágrafo. O que este front-end entrega. Negócio, perfis e arquitetura ficam na Wiki. -->
+<O que a pessoa faz nesta aplicação.> Para entender o sistema, leia a [Wiki](<link da wiki>).
+
+### Stack
+
+<!-- Fixe as versões: "Node 20.x", não "Node". -->
+
+| Tecnologia | Versão |
+|---|---|
+| React + TypeScript | <versão> |
+| Vite | <versão> |
+| Node (build) | <versão> |
+| Nginx (produção) | <versão> |
+
+---
+
+## Setup rápido
+
+### Pré-requisitos
+
+| Ferramenta | Versão mínima | Verificar com |
+|---|---|---|
+| Git | 2.40 | \`git --version\` |
+| Docker | 24 | \`docker --version\` |
+| Docker Compose | v2 | \`docker compose version\` |
+
+**Acessos necessários antes de começar:**
+
+- VPN / rede interna do ITI.
+- Perfil no Login Universal: peça a alguém com perfil Admin.
+- A API do sistema rodando no ambiente: veja o [README da API](<link da api>).
+
+### Ambientes
+
+| | Desenvolvimento | Homologação | Produção |
+|---|---|---|---|
+| **Branch** | \`dev\` | \`homologacao\` | \`main\` |
+| **Front-end** | \`<url>\` | \`<url>\` | \`<url>\` |
+| **API usada** | \`<url>/api\` | \`<url>/api\` | \`<url>/api\` |
+| **Login** | \`<url>\` | \`<url>\` | \`<url>\` |
+
+#### Passo 1 - Clonar a branch do ambiente
+
+\`\`\`bash
+git clone -b <BRANCH> https://git.iti.gov.br/dafn/<sistema>/<sistema>-front.git
+cd <sistema>-front
+\`\`\`
+
+#### Passo 2 - Configurar o \`.env\`
+
+Copie o \`.env.example\` para \`.env\` e preencha:
+
+\`\`\`dotenv
+VITE_BACKEND=<url da api>/api
+VITE_LOGIN_URL=<url do front do login>
+\`\`\`
+
+| Variável | Desenvolvimento | Homologação | Produção |
+|---|---|---|---|
+| \`VITE_BACKEND\` | \`<url>\` | \`<url>\` | \`<url>\` |
+| \`VITE_LOGIN_URL\` | \`<url>\` | \`<url>\` | \`<url>\` |
+
+> 🛑 As variáveis \`VITE_*\` são gravadas **no build**, não lidas quando o container sobe. Para trocar um valor, **reconstrua** a imagem (\`--build\`). Mudar o \`.env\` depois do build não tem efeito.
+
+#### Passo 3 - Subir o container
+
+\`\`\`bash
+docker compose up -d --build
+\`\`\`
+
+#### Passo 4 - Verificar
+
+\`\`\`bash
+docker compose ps        # container em "running"
+docker compose logs -f   # acompanhe o boot
+\`\`\`
+
+Abra \`<url do front-end>\` no navegador: a aplicação deve redirecionar para o login do ambiente.
+
+---
+
+## Estrutura de pastas
+
+<!-- Só os 2 primeiros níveis. Explique o que NÃO é óbvio. -->
+
+\`\`\`text
+<sistema>-front/
+├── public/
+├── src/
+│   ├── assets/        # Imagens
+│   ├── components/    # Uma pasta por funcionalidade (tela, hooks, chamadas à API)
+│   ├── context/       # Contextos React, como o do login
+│   ├── pages/         # Páginas
+│   ├── routes/        # Rotas
+│   ├── services/      # Chamadas à API
+│   ├── utils/         # Formatação, cálculos e outras funções reutilizáveis
+│   ├── App.tsx
+│   └── main.tsx
+├── .env.example       # Variáveis sem valores reais
+├── docker-compose.yml
+├── Dockerfile         # Build do Vite + Nginx
+└── README.md
+\`\`\`
+
+## Documentação complementar
+
+| Documento | Onde |
+|---|---|
+| Wiki do sistema (negócio, arquitetura, fluxos) | [Wiki](<link da wiki>) |
+| README da API | [<sistema>-api](<link da api>) |
+
+## Suporte
+
+- **Dúvidas técnicas:** <Nome> (<e-mail>)
+
+<sub>Uso interno do ITI.</sub>
+`
+
+const MODELO_README_API = `# <Nome do sistema> (<SIGLA>): API
+
+> <Uma frase: o que o sistema faz e para quem.>
+
+![Versão](https://badgen.net/badge/Versao/v1.0.0/orange?icon=gitlab)
+
+| | |
+|---|---|
+| **Área responsável** | DAFN / <coordenação> |
+| **Responsável técnico** | <Nome> (<e-mail>) |
+| **Dono do produto** | <Nome> (<e-mail>) |
+| **Situação** | Em desenvolvimento / Em homologação / Em produção |
+| **Front-end** | [<sistema>-front](https://git.iti.gov.br/dafn/<sistema>/<sistema>-front) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/<sistema>/<sistema>-api/-/wikis/home) |
+
+---
+
+## Sumário
+
+- [Visão geral](#visão-geral)
+- [Setup rápido](#setup-rápido)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Documentação complementar](#documentação-complementar)
+- [Suporte](#suporte)
+
+---
+
+## Visão geral
+
+<!-- 1 parágrafo. O que esta API faz e com quem conversa. Negócio, perfis e arquitetura ficam na Wiki. -->
+<O que a API expõe, rotinas agendadas e integrações.> Para entender o sistema, leia a [Wiki](<link da wiki>).
+
+### Stack
+
+<!-- Fixe as versões: "Java 17", não "Java". -->
+
+| Tecnologia | Versão |
+|---|---|
+| Java | <versão> |
+| Spring Boot | <versão> |
+| Maven (wrapper \`./mvnw\`) | <versão> |
+| PostgreSQL | <versão> |
+
+---
+
+## Setup rápido
+
+### Pré-requisitos
+
+| Ferramenta | Versão mínima | Verificar com |
+|---|---|---|
+| Git | 2.40 | \`git --version\` |
+| Docker | 24 | \`docker --version\` |
+| Docker Compose | v2 | \`docker compose version\` |
+| Java | <versão> | \`java -version\` |
+
+**Acessos necessários antes de começar:**
+
+- VPN / rede interna do ITI.
+- Usuário no banco do ambiente: peça ao responsável técnico.
+- <Outros acessos: API externa, servidor de e-mail...>
+
+<!-- Se o banco não sobe pelo compose, diga isso aqui. -->
+O banco de dados **não sobe pelo compose**: é externo e já existe em cada ambiente.
+
+### Ambientes
+
+| | Desenvolvimento | Homologação | Produção |
+|---|---|---|---|
+| **Branch** | \`dev\` | \`homologacao\` | \`main\` |
+| **API** | \`<url>/api\` | \`<url>/api\` | \`<url>/api\` |
+| **Front-end liberado no CORS** | \`<url>\` | \`<url>\` | \`<url>\` |
+
+#### Passo 1 - Clonar a branch do ambiente
+
+\`\`\`bash
+git clone -b <BRANCH> https://git.iti.gov.br/dafn/<sistema>/<sistema>-api.git
+cd <sistema>-api
+\`\`\`
+
+#### Passo 2 - Preparar o host
+
+<!-- Pastas montadas como volume, certificados etc. Apague se não houver. -->
+
+\`\`\`bash
+sudo mkdir -p <pasta no host>
+\`\`\`
+
+Crie a pasta **antes** de subir o container. Se o Docker criar sozinho, ela nasce com dono \`root\` e a aplicação não consegue gravar.
+
+#### Passo 3 - Configurar o \`.env\`
+
+Copie o \`.env.example\` para \`.env\` e preencha. Os valores de cada variável estão em [Variáveis de ambiente](#variáveis-de-ambiente).
+
+#### Passo 4 - Subir o container
+
+\`\`\`bash
+docker compose up -d --build
+\`\`\`
+
+O build compila o projeto dentro da imagem (\`./mvnw package -DskipTests\`). A primeira vez baixa as dependências do Maven e leva alguns minutos.
+
+#### Passo 5 - Verificar
+
+\`\`\`bash
+docker compose ps                  # container em "running"
+curl <url da api>/api/versao       # deve responder a versão
+docker compose logs -f             # acompanhe o boot
+\`\`\`
+
+---
+
+## Variáveis de ambiente
+
+<!-- Senhas e tokens NUNCA entram aqui. Diga onde conseguir o valor. -->
+
+\`\`\`dotenv
+# Banco - formato host:porta/banco (sem "jdbc:" nem "http://")
+DATABASE_URL=<host>:5432/<banco>
+DATABASE_USER=<usuário>
+DATABASE_PASSWORD=<senha>
+
+# Origem liberada no CORS: a URL do front-end deste sistema
+IP_FRONTEND=<url do front-end>
+
+# Back-end do Login Universal, para validar o token
+BACKEND_LOGIN_UNIVERSAL=<url>
+\`\`\`
+
+| Variável | Para que serve | Desenvolvimento | Homologação | Produção |
+|---|---|---|---|---|
+| \`DATABASE_URL\` | Endereço do banco | \`<host>:5432/<banco>\` | \`<...>\` | \`<...>\` |
+| \`DATABASE_USER\` | Usuário do banco | Peça ao responsável técnico | | |
+| \`DATABASE_PASSWORD\` | Senha do banco | Peça ao responsável técnico | | |
+| \`IP_FRONTEND\` | Origem liberada no CORS | \`<url>\` | \`<url>\` | \`<url>\` |
+| \`BACKEND_LOGIN_UNIVERSAL\` | Validação do token | \`<url>\` | \`<url>\` | \`<url>\` |
+
+---
+
+## Estrutura de pastas
+
+<!-- Só os 2 primeiros níveis. Explique o que NÃO é óbvio. -->
+
+\`\`\`text
+<sistema>-api/
+├── src/
+│   ├── main/
+│   │   ├── java/br/gov/iti/<sistema>/   # Controllers, services, repositórios
+│   │   └── resources/                   # application.properties, queries SQL, templates de e-mail
+│   └── test/
+├── .env.example       # Variáveis sem valores reais
+├── docker-compose.yml
+├── Dockerfile
+├── mvnw
+├── pom.xml
+└── README.md
+\`\`\`
+
+## Documentação complementar
+
+| Documento | Onde |
+|---|---|
+| Wiki do sistema (negócio, arquitetura, fluxos) | [Wiki](<link da wiki>) |
+| README do front-end | [<sistema>-front](<link do front>) |
+
+## Suporte
+
+- **Dúvidas técnicas:** <Nome> (<e-mail>)
+
+<sub>Uso interno do ITI.</sub>
+`
+
 const { values: args } = parseArgs({
   options: {
     nome: { type: 'string' },
@@ -96,7 +418,7 @@ const enc = encodeURIComponent
 function paraCaminho(texto) {
   return texto
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
@@ -117,7 +439,7 @@ async function api(metodo, caminho, corpo) {
   if (corpo instanceof FormData) {
     opcoes.body = corpo
   } else if (corpo) {
-    opcoes.headers['Content-Type'] = 'application/json'
+    opcoes.headers['Content-Type'] = 'application/json; charset=utf-8'
     opcoes.body = JSON.stringify(corpo)
   }
 
@@ -157,7 +479,26 @@ async function enviarAvatar(caminhoApi, avatar) {
   await api('PUT', caminhoApi, form)
 }
 
-async function criarProjeto({ grupo, caminho, subgrupo, tipo, avatar }) {
+// Preenche no modelo de README o que dá para saber pelo nome do sistema.
+// O resto (sigla, responsáveis, URLs dos ambientes, versões) fica entre < > para a equipe completar.
+function montarReadme({ nome, grupo, caminho, tipo }) {
+  const base = `${GITLAB_URL}/${grupo}/${caminho}`
+  const front = `${base}/${caminho}-front`
+  const api = `${base}/${caminho}-api`
+  const wiki = `${api}/-/wikis/home`
+  const pacote = caminho.replace(/-/g, '') // pacote Java não aceita hífen
+
+  return (tipo === 'front' ? MODELO_README_FRONT : MODELO_README_API)
+    .replaceAll('<Nome do sistema>', nome)
+    .replaceAll('https://git.iti.gov.br/dafn/<sistema>', base)
+    .replaceAll('br/gov/iti/<sistema>/', `br/gov/iti/${pacote}/`)
+    .replaceAll('<sistema>', caminho)
+    .replaceAll('<link da wiki>', wiki)
+    .replaceAll('<link da api>', api)
+    .replaceAll('<link do front>', front)
+}
+
+async function criarProjeto({ nome, grupo, caminho, subgrupo, tipo, avatar }) {
   const nomeProjeto = `${caminho}-${tipo}`
   const caminhoCompleto = `${grupo}/${caminho}/${nomeProjeto}`
   console.log(`\n${nomeProjeto}`)
@@ -184,12 +525,13 @@ async function criarProjeto({ grupo, caminho, subgrupo, tipo, avatar }) {
   })
   const id = projeto.id
 
-  // O modelo de MR entra em main antes das outras branches, para todas nascerem com ele.
-  console.log('  Adicionando o modelo de merge request')
+  // README e modelo de MR entram em main antes das outras branches, para todas nascerem com eles.
+  console.log('  Adicionando o README e o modelo de merge request')
   await api('POST', `/projects/${id}/repository/commits`, {
     branch: 'main',
-    commit_message: 'chore: adiciona modelo de merge request',
+    commit_message: 'docs: adiciona README e modelo de merge request',
     actions: [
+      { action: 'update', file_path: 'README.md', content: montarReadme({ nome, grupo, caminho, tipo }) },
       { action: 'create', file_path: '.gitlab/merge_request_templates/Default.md', content: MODELO_MR }
     ]
   })
@@ -230,7 +572,7 @@ async function criarProjeto({ grupo, caminho, subgrupo, tipo, avatar }) {
 
 async function main() {
   if (args.ajuda) {
-    console.log('Uso: node criar-sistema.mjs --nome "Meu Certificado" [--caminho meu-certificado] [--grupo dafn] [--avatar avatar.png] [--simular]')
+    console.log('Uso: node criar-sistema.mjs --nome "Meu Sistema" [--caminho meu-sistema] [--grupo dafn] [--avatar avatar.png] [--simular]')
     return
   }
 
@@ -278,7 +620,7 @@ async function main() {
   }
 
   for (const tipo of ['front', 'api']) {
-    await criarProjeto({ grupo: args.grupo, caminho, subgrupo, tipo, avatar })
+    await criarProjeto({ nome: args.nome, grupo: args.grupo, caminho, subgrupo, tipo, avatar })
   }
 
   console.log('\nFalta só adicionar as pessoas como membros do subgrupo.\n')

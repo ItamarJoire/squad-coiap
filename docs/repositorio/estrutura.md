@@ -4,9 +4,9 @@
 
 ```txt
 dafn/                          grupo da DAFN
-└── meu-certificado/           subgrupo do sistema
-    ├── meu-certificado-front  front-end
-    └── meu-certificado-api    back-end (API)
+└── meu-sistema/               subgrupo do sistema
+    ├── meu-sistema-front      front-end
+    └── meu-sistema-api        back-end (API)
 ```
 
 Projetos que não são de um sistema, como esta documentação, ficam direto no grupo dafn.
@@ -22,22 +22,23 @@ Projetos que não são de um sistema, como esta documentação, ficam direto no 
 
 | Item | Nome | Caminho (URL) |
 | --- | --- | --- |
-| Subgrupo | Nome do sistema: `Meu Certificado` | Em minúsculas, com hífen: `meu-certificado` |
-| Front-end | `meu-certificado-front` | Igual ao nome |
-| Back-end | `meu-certificado-api` | Igual ao nome |
+| Subgrupo | Nome do sistema: `Meu Sistema` | Em minúsculas, com hífen: `meu-sistema` |
+| Front-end | `meu-sistema-front` | Igual ao nome |
+| Back-end | `meu-sistema-api` | Igual ao nome |
 
 ::: tip Por que repetir o nome do sistema nos projetos?
-Ao clonar, a pasta sai como `meu-certificado-api`, e não só `api`. Em merge requests, buscas e notificações o nome do projeto também aparece sozinho, sem o subgrupo.
+Ao clonar, a pasta sai como `meu-sistema-api`, e não só `api`. Em merge requests, buscas e notificações o nome do projeto também aparece sozinho, sem o subgrupo.
 :::
 
 ## Criar com o script
 
-O script [criar-sistema.mjs](/scripts/criar-sistema.mjs) cria tudo de uma vez pela API do GitLab. Ele funciona em qualquer plano do GitLab.
+O script <a href="/scripts/criar-sistema.mjs" download="criar-sistema.mjs" target="_self">criar-sistema.mjs</a> cria tudo de uma vez pela API do GitLab. Ele funciona em qualquer plano do GitLab.
 
 | O que ele faz | Detalhe |
 | --- | --- |
 | Subgrupo | Privado, com o nome do sistema e o caminho em minúsculas, com hífen |
-| Projetos | `<sistema>-front` e `<sistema>-api`, privados, já com README |
+| Projetos | `<sistema>-front` e `<sistema>-api`, privados |
+| [README](./documentacao) | No modelo do front-end e da API, já com o nome do sistema e os links preenchidos |
 | [Branches](/git/branches) | `main`, `homologacao` e `dev`, com `dev` como padrão e as três protegidas |
 | [Merge requests](/git/merge-requests) | Opções configuradas e o modelo de descrição em `.gitlab/merge_request_templates/Default.md` |
 | [Tags](/git/versionamento) | `v*` protegidas: só Maintainers criam |
@@ -54,20 +55,20 @@ Ele não altera um projeto que já existe. Se o subgrupo já existir, cria dentr
 
 ### Rodar
 
-Baixe o [script](/scripts/criar-sistema.mjs) e, na mesma pasta, rode primeiro com `--simular`. Esse modo só mostra o que seria feito, sem chamar o GitLab. Depois rode sem ele:
+Baixe o <a href="/scripts/criar-sistema.mjs" download="criar-sistema.mjs" target="_self">script</a> e, na mesma pasta, rode primeiro com `--simular`. Esse modo só mostra o que seria feito, sem chamar o GitLab. Depois rode sem ele:
 
 ::: code-group
 
 ```powershell [PowerShell]
 $env:GITLAB_TOKEN = "<seu token>"
-node criar-sistema.mjs --nome "Meu Certificado" --avatar .\avatar-mc.png --simular
-node criar-sistema.mjs --nome "Meu Certificado" --avatar .\avatar-mc.png
+node criar-sistema.mjs --nome "Meu Sistema" --avatar .\avatar.png --simular
+node criar-sistema.mjs --nome "Meu Sistema" --avatar .\avatar.png
 ```
 
 ```bash [Bash]
 export GITLAB_TOKEN="<seu token>"
-node criar-sistema.mjs --nome "Meu Certificado" --avatar ./avatar-mc.png --simular
-node criar-sistema.mjs --nome "Meu Certificado" --avatar ./avatar-mc.png
+node criar-sistema.mjs --nome "Meu Sistema" --avatar ./avatar.png --simular
+node criar-sistema.mjs --nome "Meu Sistema" --avatar ./avatar.png
 ```
 
 :::
@@ -113,8 +114,12 @@ O GitLab redireciona o endereço antigo para o novo, mas o redirecionamento some
 
 ## Conferência
 
+<Conferencia>
+
 - O sistema tem um subgrupo com o nome dele, dentro do grupo dafn.
 - Dentro dele há `<sistema>-front` e `<sistema>-api`, e nada mais solto.
 - Os caminhos estão em minúsculas, com hífen.
 - Subgrupo e projetos estão com o mesmo [avatar](./imagem).
 - Os membros foram adicionados no subgrupo.
+
+</Conferencia>

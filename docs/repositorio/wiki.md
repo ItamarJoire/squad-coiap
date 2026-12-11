@@ -388,9 +388,13 @@ graph TB
 
 ## Conferência
 
+<Conferencia>
+
 - A Wiki está no projeto `<sistema>-api`, na página **home**.
 - Os READMEs do front-end e da API apontam para ela.
 - Tem contexto de negócio, perfis de acesso, glossário e pelo menos os níveis 1 e 2 do C4.
 - Os diagramas usam as cores padrão e os externos estão em cinza.
 - Os fluxos descrevem o que este sistema faz, e não outro.
 - A versão documentada e o histórico estão atualizados.
+
+</Conferencia>

@@ -35,6 +35,10 @@ As seções são as mesmas nos dois. O que muda é o conteúdo:
 
 Copie o modelo do seu projeto, salve como `README.md` na raiz e troque tudo o que está entre `< >`. Apague as linhas que não se aplicam.
 
+::: tip Projeto criado pelo script
+O [script de criação](./estrutura#criar-com-o-script) já coloca este README nos dois projetos, com o nome do sistema e os links preenchidos. Falta completar o que ainda está entre `< >`. Se mudar um modelo aqui, atualize também o script.
+:::
+
 ::: code-group
 
 ````md [Front-end]
@@ -376,6 +380,8 @@ Apagar do README não basta: ela continua no histórico do Git. Peça a troca da
 
 ## Conferência
 
+<Conferencia>
+
 - O título diz se é o front-end ou a API.
 - A tabela do topo aponta para o outro projeto do sistema e para a Wiki.
 - As versões da stack estão fixas.
@@ -383,3 +389,5 @@ Apagar do README não basta: ela continua no histórico do Git. Peça a troca da
 - Não há senha, token nem usuário real no README.
 - Existe `.env.example`, e o `.env` está no `.gitignore`.
 - A estrutura de pastas tem no máximo 2 níveis.
+
+</Conferencia>
