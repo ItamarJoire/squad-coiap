@@ -1,2 +1,6 @@
-# doc-vitepress
+# Parar executar
+
+npm install 
+
+npm run dev
 

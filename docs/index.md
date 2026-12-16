@@ -10,9 +10,6 @@ hero:
     - theme: brand
       text: Criando repositório
       link: /repositorio/estrutura
-    - theme: alt
-      text: Fluxo no Git
-      link: /git/branches
 
 features:
   - title: Estrutura no GitLab
@@ -31,20 +28,12 @@ features:
     details: Modelo de imagem interno e externo, editável no Figma, para identificar o projeto no GitLab.
     link: /repositorio/imagem
     linkText: Ver o padrão
-  - title: Branches
+  - title: Branches <span class="selo-em-construcao">Em construção</span>
     details: Uma branch fixa por ambiente e branches de tarefa que voltam por merge request.
-    link: /git/branches
-    linkText: Ver o fluxo
-  - title: Commits
+  - title: Commits <span class="selo-em-construcao">Em construção</span>
     details: Mensagens no padrão Conventional Commits, que já indicam o próximo número de versão.
-    link: /git/commits
-    linkText: Ver o padrão
-  - title: Merge requests
+  - title: Merge requests <span class="selo-em-construcao">Em construção</span>
     details: Tipos de MR, modelo de descrição e o que conferir na revisão.
-    link: /git/merge-requests
-    linkText: Ver o processo
-  - title: Versionamento
+  - title: Versionamento <span class="selo-em-construcao">Em construção</span>
     details: SemVer, tags, CHANGELOG e versões separadas para front-end e API.
-    link: /git/versionamento
-    linkText: Ver o padrão
 ---

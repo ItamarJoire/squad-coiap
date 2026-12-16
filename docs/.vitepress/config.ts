@@ -1,6 +1,24 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const nome = 'Squad COIAP'
+
+// Seções que aparecem no menu, mas ainda não abrem: o time vê o que vem por aí sem
+// perder o foco. Para liberar uma seção, tire a pasta daqui e o emConstrucao() do menu.
+const pastasEmConstrucao = ['git/']
+const estaEmConstrucao = (caminho: string) =>
+  pastasEmConstrucao.some((pasta) => caminho.startsWith(pasta))
+
+// Grupo do menu com selo "Em construção" e itens sem link.
+function emConstrucao(grupo: DefaultTheme.SidebarItem): DefaultTheme.SidebarItem {
+  return {
+    ...grupo,
+    text: `${grupo.text} <span class="selo-em-construcao">Em construção</span>`,
+    items: grupo.items?.map(({ link, ...item }) => ({
+      ...item,
+      text: `<span class="item-bloqueado">${item.text}</span>`
+    }))
+  }
+}
 
 export default defineConfig({
   lang: 'pt-BR',
@@ -9,6 +27,14 @@ export default defineConfig({
   titleTemplate: `:title • ${nome} - ITI`,
   description: 'Padrões da COIAP/DAFN para criar e manter os sistemas da equipe.',
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+
+  // Quem chega numa página em construção (link no texto ou endereço digitado)
+  // vê o aviso no lugar do conteúdo.
+  transformPageData(pageData) {
+    if (estaEmConstrucao(pageData.relativePath)) {
+      pageData.frontmatter.layout = 'EmConstrucao'
+    }
+  },
 
   themeConfig: {
     logo: { light: '/logo-digital.svg', dark: '/logo-digital-escuro.svg', alt: '' },
@@ -27,7 +53,7 @@ export default defineConfig({
           { text: 'Imagem do repositório', link: '/repositorio/imagem' }
         ]
       },
-      {
+      emConstrucao({
         text: 'Fluxo no Git',
         collapsed: false,
         items: [
@@ -36,12 +62,18 @@ export default defineConfig({
           { text: 'Merge requests', link: '/git/merge-requests' },
           { text: 'Versionamento', link: '/git/versionamento' }
         ]
-      }
+      })
     ],
 
     search: {
       provider: 'local',
       options: {
+        // Páginas em construção ficam fora da busca.
+        async _render(src, env, md) {
+          if (estaEmConstrucao(env.relativePath)) return ''
+          const html = await md.renderAsync(src, env)
+          return env.frontmatter?.search === false ? '' : html
+        },
         translations: {
           // Mesmo texto do campo de busca do gov.br
           button: { buttonText: 'O que você procura?', buttonAriaLabel: 'Buscar na documentação' },
