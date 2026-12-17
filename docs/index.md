@@ -13,7 +13,7 @@ hero:
 
 features:
   - title: Estrutura no GitLab
-    details: Um subgrupo por sistema, com o front-end e a API em projetos separados.
+    details: Um subgrupo por sistema, com front-end, API e execução em projetos separados.
     link: /repositorio/estrutura
     linkText: Ver a estrutura
   - title: Documentação

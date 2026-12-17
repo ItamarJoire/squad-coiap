@@ -67,10 +67,6 @@ Sem ele, desenvolvimento e homologação continuam com o erro, e a próxima prom
 
 ## Como configurar no GitLab
 
-::: tip Criou com o script?
-O [script de criação](/repositorio/estrutura#criar-com-o-script) já cria as três branches e faz esta configuração.
-:::
-
 Faça uma vez em cada projeto, como Maintainer:
 
 1. **Settings › Repository › Branch defaults:** branch padrão `dev`. Assim, todo MR novo já aponta para `dev`.

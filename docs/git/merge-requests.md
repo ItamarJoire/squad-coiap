@@ -66,10 +66,6 @@ Comentários viram threads. Quem abriu o MR responde ou corrige, e quem comentou
 
 ## Como configurar no GitLab
 
-::: tip Criou com o script?
-O [script de criação](/repositorio/estrutura#criar-com-o-script) já faz esta configuração e adiciona o modelo de descrição. Só **Pipelines must succeed** fica para quando o projeto tiver pipeline.
-:::
-
 Faça uma vez em cada projeto, como Maintainer, em **Settings › Merge requests**:
 
 | Opção | Valor |

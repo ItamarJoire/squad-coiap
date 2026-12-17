@@ -41,7 +41,7 @@ Se o front-end usa o DS interno, o avatar é o interno. Se usa o padrão gov.br,
 - Nome composto vira iniciais: `modelo-padrao-repositorio` vira **MPR**.
 - Uma palavra só vira abreviação: Catálogo vira **CAT**.
 - Não repita "DAFN" na sigla: ela já está na faixa.
-- O subgrupo do sistema, o front-end e a API usam o mesmo avatar (veja a [estrutura no GitLab](./estrutura)).
+- O subgrupo do sistema e os três projetos (front-end, API e execução) usam o mesmo avatar (veja a [estrutura no GitLab](./estrutura)).
 
 ## Como gerar o avatar no Figma
 
