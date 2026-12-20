@@ -2,6 +2,10 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const nome = 'Squad COIAP'
 
+// No GitHub Pages o site fica em /squad-coiap/: o workflow de deploy passa esse caminho
+// em BASE_PATH. Rodando local, fica na raiz.
+const base = process.env.BASE_PATH ?? '/'
+
 // Seções que aparecem no menu, mas ainda não abrem: o time vê o que vem por aí sem
 // perder o foco. Para liberar uma seção, tire a pasta daqui e o emConstrucao() do menu.
 const pastasEmConstrucao = ['git/']
@@ -26,7 +30,9 @@ export default defineConfig({
   // Aba no padrão dos sistemas da DAFN: "Página • Sistema - ITI"
   titleTemplate: `:title • ${nome} - ITI`,
   description: 'Padrões da COIAP/DAFN para criar e manter os sistemas da equipe.',
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+  base,
+  // O head não recebe o base sozinho, por isso o caminho vai montado.
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
 
   // Quem chega numa página em construção (link no texto ou endereço digitado)
   // vê o aviso no lugar do conteúdo.

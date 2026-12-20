@@ -9,11 +9,16 @@ head:
       content: noindex, nofollow
 ---
 
+<script setup>
+// Links em HTML não recebem o base do site sozinhos (no GitHub Pages ele é /squad-coiap/).
+import { withBase } from 'vitepress'
+</script>
+
 # Criar sistema com o script
 
-<p class="lead">Página da gestão. Ela não aparece no menu nem na busca: o time cria os repositórios à mão, pela <a href="/repositorio/estrutura#como-criar">Estrutura no GitLab</a>, para se acostumar com o processo. Não compartilhe este endereço.</p>
+<p class="lead">Página da gestão. Ela não aparece no menu nem na busca: o time cria os repositórios à mão, pela <a :href="withBase('/repositorio/estrutura#como-criar')">Estrutura no GitLab</a>, para se acostumar com o processo. Não compartilhe este endereço.</p>
 
-O script <a href="/03df3a8beff7de32/criar-sistema.mjs" download="criar-sistema.mjs" target="_self">criar-sistema.mjs</a> cria tudo de uma vez pela API do GitLab. Ele funciona em qualquer plano do GitLab.
+O script <a :href="withBase('/03df3a8beff7de32/criar-sistema.mjs')" download="criar-sistema.mjs" target="_self">criar-sistema.mjs</a> cria tudo de uma vez pela API do GitLab. Ele funciona em qualquer plano do GitLab.
 
 | O que ele faz | Detalhe |
 | --- | --- |
@@ -42,7 +47,7 @@ Os modelos ficam em `docs/.vitepress/theme/modelos` e também dentro do script. 
 
 ## Rodar
 
-Baixe o <a href="/03df3a8beff7de32/criar-sistema.mjs" download="criar-sistema.mjs" target="_self">script</a> e, na mesma pasta, rode primeiro com `--simular`. Esse modo só mostra o que seria feito, sem chamar o GitLab. Depois rode sem ele:
+Baixe o <a :href="withBase('/03df3a8beff7de32/criar-sistema.mjs')" download="criar-sistema.mjs" target="_self">script</a> e, na mesma pasta, rode primeiro com `--simular`. Esse modo só mostra o que seria feito, sem chamar o GitLab. Depois rode sem ele:
 
 ::: code-group
 
