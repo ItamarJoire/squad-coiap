@@ -24,7 +24,7 @@ Todos começam com o mesmo quadro: área, responsáveis, situação e os links p
 | Projeto | Para que serve | O que tem |
 | --- | --- | --- |
 | `<sistema>-front` | Subir e testar só o front | Pré-requisitos, variáveis `VITE_*`, como rodar, como testar, pastas e padrões |
-| `<sistema>-api` | Subir e testar só a API | Pré-requisitos, variáveis, migrações do banco, como rodar, como testar e endpoints |
+| `<sistema>-api` | Subir e testar só a API | Pré-requisitos, variáveis, acesso ao banco de dev, como rodar, como testar e endpoints |
 | `<sistema>-execucao` | Subir o sistema inteiro | Ordem para subir, ambientes e a tabela "Se algo travar" |
 
 ### Modelos
@@ -122,7 +122,7 @@ Edite o modelo na aba **Editar** e troque o que estiver entre `< >`. Nos diagram
 
 - O título de cada README diz se é o front, a API ou a execução local.
 - O quadro do topo de cada README aponta para os outros projetos do sistema e para a Wiki.
-- O README de execução sobe o sistema inteiro, na ordem banco, API e front.
+- O README de execução sobe o sistema inteiro, na ordem API e front, usando o banco de dev.
 - As versões da stack estão exatas.
 - O setup foi testado do zero, seguindo só o README.
 - Não há senha, token nem usuário real nos READMEs nem na Wiki.

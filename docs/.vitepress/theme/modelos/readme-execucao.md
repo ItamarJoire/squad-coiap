@@ -19,14 +19,15 @@ Este projeto reúne o que é preciso para subir o sistema completo. Front e API 
 
 ## Pré-requisitos
 
-- Node 20.11.1, Java (JDK) 17.0.10, PostgreSQL 15.6
+- Node 20.11.1, Java (JDK) 17.0.10
 - Acesso à rede interna ou VPN, para o banco e os serviços de dev
 
 ## Ordem para subir
 
-1. **Banco:** aplique as migrações com `./mvnw flyway:migrate` (ver README da API).
-2. **API:** suba com `./mvnw spring-boot:run` e confirme em `http://localhost:8080/health`.
-3. **Front:** suba com `npm run dev` e acesse `http://localhost:5173`.
+O banco é o de dev: não há banco para subir no seu computador.
+
+1. **API:** com o `.env` apontando para o banco de dev, suba com `./mvnw spring-boot:run` e confirme em `http://localhost:8080/health`.
+2. **Front:** suba com `npm run dev` e acesse `http://localhost:5173`.
 
 ## Ambientes
 

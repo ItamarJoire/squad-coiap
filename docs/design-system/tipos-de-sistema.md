@@ -18,13 +18,13 @@ Pergunte quem vai usar. Se for só gente do ITI, entrando pelo Login Universal, 
 
 ## Sistema interno
 
-O **Login Universal** é o exemplo de sistema interno: telas de trabalho, feitas para quem usa o sistema todo dia.
+O **Login Universal** é a referência de sistema interno: telas de trabalho, feitas para quem usa o sistema todo dia. A tela abaixo segue o padrão dele, com nomes genéricos.
 
 <figure class="captura">
 
-![Tela "Aplicações" do Login Universal, com o menu lateral à esquerda e os cartões das aplicações](/midias/design-system/login-universal.png)
+![Exemplo de tela de sistema interno, com o cabeçalho, o menu lateral à esquerda, a busca e os cartões dos itens](/midias/design-system/sistema-interno.png)
 
-<figcaption>Login Universal: sistema interno</figcaption>
+<figcaption>Exemplo de sistema interno, no padrão do Login Universal</figcaption>
 </figure>
 
 ### Como é
@@ -33,17 +33,17 @@ O **Login Universal** é o exemplo de sistema interno: telas de trabalho, feitas
 - **Menu lateral fixo**, com as opções em grupos e a página atual destacada em azul.
 - **Título da página** grande, com uma frase de apoio logo abaixo.
 - **Conteúdo de trabalho:** buscas, listas, cartões, filtros e cadastros. As telas podem ter mais informação, porque quem usa conhece o sistema.
-- **Rodapé** azul-escuro de uma linha, com o nome do ITI.
+- **Rodapé** azul-escuro de uma linha, com o nome do órgão.
 
 ## Sistema externo
 
-O **Meu Certificado** é o exemplo de sistema externo: um serviço para o cidadão, que pode nunca ter visto o sistema antes.
+O **Meu Certificado** é a referência de sistema externo: um serviço para o cidadão, que pode nunca ter visto o sistema antes. A tela abaixo segue o padrão dele, com nomes genéricos.
 
 <figure class="captura">
 
-![Página inicial do Meu Certificado, com o cabeçalho do gov.br, o título do serviço, as perguntas frequentes e o rodapé do gov.br](/midias/design-system/meu-certificado.png)
+![Exemplo de página inicial de sistema externo, com o cabeçalho do gov.br, o título do serviço, as perguntas frequentes e o rodapé do gov.br](/midias/design-system/sistema-externo.png)
 
-<figcaption>Meu Certificado: sistema externo</figcaption>
+<figcaption>Exemplo de sistema externo, no padrão do Meu Certificado</figcaption>
 </figure>
 
 ### Como é

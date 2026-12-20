@@ -160,7 +160,7 @@ API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sist
 
 - Java (JDK) 17.0.10
 - Maven 3.9.6 (já vem no projeto, pelo \`./mvnw\`)
-- PostgreSQL 15.6, com o banco de dev acessível
+- Acesso ao banco de dev (PostgreSQL 15.6), pela rede interna ou VPN
 
 ## Configuração
 
@@ -177,15 +177,7 @@ API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sist
 | \`CORS_ORIGEM\` | URL do front liberada no CORS | \`http://localhost:5173\` |
 | \`LOGIN_URL\` | Login Universal, para validar o token | \`https://login-dev.exemplo.gov.br\` |
 
-## Banco de dados
-
-As migrações ficam em \`db/migrations/\` e são aplicadas pelo Flyway.
-
-\`\`\`bash
-./mvnw flyway:migrate
-\`\`\`
-
-O esquema e as tabelas principais estão documentados em \`db/README.md\`.
+Para testar, a API usa o banco de dev. Não é preciso subir banco local.
 
 ## Como rodar
 
@@ -229,14 +221,15 @@ Este projeto reúne o que é preciso para subir o sistema completo. Front e API 
 
 ## Pré-requisitos
 
-- Node 20.11.1, Java (JDK) 17.0.10, PostgreSQL 15.6
+- Node 20.11.1, Java (JDK) 17.0.10
 - Acesso à rede interna ou VPN, para o banco e os serviços de dev
 
 ## Ordem para subir
 
-1. **Banco:** aplique as migrações com \`./mvnw flyway:migrate\` (ver README da API).
-2. **API:** suba com \`./mvnw spring-boot:run\` e confirme em \`http://localhost:8080/health\`.
-3. **Front:** suba com \`npm run dev\` e acesse \`http://localhost:5173\`.
+O banco é o de dev: não há banco para subir no seu computador.
+
+1. **API:** com o \`.env\` apontando para o banco de dev, suba com \`./mvnw spring-boot:run\` e confirme em \`http://localhost:8080/health\`.
+2. **Front:** suba com \`npm run dev\` e acesse \`http://localhost:5173\`.
 
 ## Ambientes
 
