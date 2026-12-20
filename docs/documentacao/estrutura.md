@@ -24,10 +24,10 @@ Projetos que não são de um sistema, como esta documentação, ficam direto no 
 | Item | Como vem |
 | --- | --- |
 | Projetos | `<sistema>-front`, `<sistema>-api` e `<sistema>-execucao`, com a descrição no padrão |
-| [README](./documentacao) | O modelo de cada projeto, com o nome do sistema e os links entre os projetos. O resto é do sistema fictício do modelo |
+| [README](./sistemas) | O modelo de cada projeto, com o nome do sistema e os links entre os projetos. O resto é do sistema fictício do modelo |
 | [Branches](/git/branches) | `homologacao` e `producao`, protegidas. `homologacao` é a padrão: todo MR novo já aponta para ela |
 | Merge requests | O modelo de descrição já preenche todo MR novo |
-| [Wiki](./documentacao#wiki) | Ligada no projeto `<sistema>-execucao`, ainda vazia. Os READMEs do front e da API já apontam para ela |
+| [Wiki](./sistemas#wiki) | Ligada no projeto `<sistema>-execucao`, ainda vazia. Os READMEs do front e da API já apontam para ela |
 | [Avatar](/design-system/imagem) | O mesmo no subgrupo e nos três projetos |
 | Membros | Você entra no subgrupo e tem acesso aos três projetos |
 
@@ -54,7 +54,7 @@ cd meu-sistema-front
 git switch -c docs/readme
 ```
 
-3. Preencha o `README.md` com o [modelo do projeto](./documentacao#modelos): troque os dados do sistema fictício pelos do seu sistema e apague as linhas que não se aplicam.
+3. Preencha o `README.md` com o [modelo do projeto](./sistemas#modelos): troque os dados do sistema fictício pelos do seu sistema e apague as linhas que não se aplicam.
 4. Teste o setup do zero, seguindo só o README.
 5. Faça o commit e envie a branch:
 
@@ -70,20 +70,8 @@ git push -u origin docs/readme
 ### Wiki do sistema
 
 1. No projeto `<sistema>-execucao`, vá em **Plan › Wiki** e crie a página **home**.
-2. Preencha com o [modelo da Wiki](./documentacao#modelo-da-wiki) e salve.
+2. Preencha com o [modelo da Wiki](./sistemas#modelo-da-wiki) e salve.
 
 ### Depois
 
 Toda mudança seguinte, seja funcionalidade, correção ou documentação, segue o mesmo caminho: branch nova a partir de `homologacao`, merge request e revisão. Veja o passo a passo em [Branches](/git/branches).
-
-## Conferência
-
-<Conferencia>
-
-- Os três projetos estão no subgrupo do sistema e você tem acesso a eles.
-- Cada projeto tem só as branches `homologacao` e `producao`.
-- Os três READMEs foram preenchidos, sem dados do sistema fictício.
-- Cada README entrou por merge request para `homologacao`, revisado por outra pessoa.
-- A Wiki do `<sistema>-execucao` tem a página **home** preenchida.
-
-</Conferencia>

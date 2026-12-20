@@ -8,8 +8,8 @@ hero:
   tagline: Padrões da DAFN para preencher e manter os repositórios dos sistemas da equipe.
   actions:
     - theme: brand
-      text: Começar pelo repositório
-      link: /repositorio/estrutura
+      text: Começar pela documentação
+      link: /documentacao/estrutura
     - theme: alt
       text: Fluxo de branches
       link: /git/branches
@@ -17,12 +17,16 @@ hero:
 features:
   - title: Estrutura no GitLab
     details: O que já vem pronto em cada sistema e o passo a passo para preencher os modelos.
-    link: /repositorio/estrutura
+    link: /documentacao/estrutura
     linkText: Ver a estrutura
-  - title: Documentação
+  - title: Sistemas
     details: Modelos dos três READMEs e da Wiki do sistema, com contexto de negócio, glossário e arquitetura C4.
-    link: /repositorio/documentacao
+    link: /documentacao/sistemas
     linkText: Ver os modelos
+  - title: Banco de dados
+    details: O dicionário de dados. O que é cada schema, tabela e coluna do banco, para que serve e por que existe.
+    link: /documentacao/banco-de-dados
+    linkText: Ver o modelo
   - title: Tipos de sistema
     details: Interno ou externo, como cada um é e o cuidado com acessibilidade e celular nos sistemas do cidadão.
     link: /design-system/tipos-de-sistema

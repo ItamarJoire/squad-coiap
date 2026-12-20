@@ -58,7 +58,7 @@ Quem revisa confere:
 
 - Faz o que a issue pede, e só isso.
 - Funciona seguindo o **Como testar**.
-- Os nomes no código seguem o glossário da [Wiki](/repositorio/documentacao#wiki).
+- Os nomes no código seguem o glossário da [Wiki](/documentacao/sistemas#wiki).
 - README e `.env.example` estão em dia.
 - Não há senha, token nem usuário real.
 

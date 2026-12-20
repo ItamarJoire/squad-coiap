@@ -2,7 +2,7 @@
 title: Criar sistema
 # Página da gestão: fora do menu, da busca e dos buscadores.
 # A gestão cria e configura a estrutura de cada sistema. O time recebe tudo pronto
-# e preenche os modelos, seguindo as páginas públicas de Repositório.
+# e preenche os modelos, seguindo as páginas públicas de Documentação.
 search: false
 head:
   - - meta
@@ -17,7 +17,7 @@ import { withBase } from 'vitepress'
 
 # Criar sistema
 
-<p class="lead">Página da gestão. A gestão cria o subgrupo e os projetos de cada sistema, já configurados. O time recebe tudo pronto e só preenche os modelos, seguindo a <a :href="withBase('/repositorio/estrutura')">Estrutura no GitLab</a>. Não compartilhe este endereço.</p>
+<p class="lead">Página da gestão. A gestão cria o subgrupo e os projetos de cada sistema, já configurados. O time recebe tudo pronto e só preenche os modelos, seguindo a <a :href="withBase('/documentacao/estrutura')">Estrutura no GitLab</a>. Não compartilhe este endereço.</p>
 
 Há dois caminhos: o [script](#criar-com-o-script), que faz tudo de uma vez, ou a [tela do GitLab](#criar-pelo-gitlab), passo a passo. Os dois chegam ao mesmo resultado.
 
@@ -30,7 +30,7 @@ Há dois caminhos: o [script](#criar-com-o-script), que faz tudo de uma vez, ou 
 | Back-end | `meu-sistema-api` | Igual ao nome | `Meu Sistema - api` |
 | Execução | `meu-sistema-execucao` | Igual ao nome | `Meu Sistema - execução local` |
 
-A descrição dos projetos repete o título do [README](/repositorio/documentacao#modelos) de cada um.
+A descrição dos projetos repete o título do [README](/documentacao/sistemas#modelos) de cada um.
 
 ::: tip Por que repetir o nome do sistema nos projetos?
 Ao clonar, a pasta sai como `meu-sistema-api`, e não só `api`. Em merge requests, buscas e notificações o nome do projeto também aparece sozinho, sem o subgrupo.
@@ -44,11 +44,11 @@ O script <a :href="withBase('/03df3a8beff7de32/criar-sistema.mjs')" download="cr
 | --- | --- |
 | Subgrupo | Privado, com o nome do sistema e o caminho em minúsculas, com hífen. A descrição entra se você passar `--descricao` |
 | Projetos | `<sistema>-front`, `<sistema>-api` e `<sistema>-execucao`, privados, com a descrição no [padrão de nomes](#padrao-de-nomes) |
-| [README](/repositorio/documentacao#modelos) | O modelo de cada projeto, já com o nome do sistema e os links entre os projetos preenchidos |
+| [README](/documentacao/sistemas#modelos) | O modelo de cada projeto, já com o nome do sistema e os links entre os projetos preenchidos |
 | [Branches](#branches) | `producao` e `homologacao`, com `homologacao` como padrão e as duas protegidas |
 | [Merge requests](#merge-requests) | Opções configuradas e o modelo de descrição em `.gitlab/merge_request_templates/Default.md` |
 | [Tags](#tags) | `v*` protegidas: só Maintainers criam |
-| [Wiki](/repositorio/documentacao#wiki) | Ligada na execução e desligada no front-end e na API. Os READMEs do front e da API já apontam para ela |
+| [Wiki](/documentacao/sistemas#wiki) | Ligada na execução e desligada no front-end e na API. Os READMEs do front e da API já apontam para ela |
 | [Avatar](#avatar) | No subgrupo e nos três projetos, se você passar `--avatar` |
 
 Ele não altera um projeto que já existe. Se o subgrupo já existir, cria dentro dele só o projeto que falta.
@@ -56,7 +56,7 @@ Ele não altera um projeto que já existe. Se o subgrupo já existir, cria dentr
 Nos projetos criados pelo script, o README já vem com o nome do sistema, os links entre os projetos e a versão `v0.1.0`. O resto ainda é do sistema fictício do modelo (pessoas, IPs, variáveis, comandos e o endereço do Outline): o time troca pelos dados reais.
 
 ::: warning Mudou um modelo de README?
-Os modelos ficam em `docs/.vitepress/theme/modelos` e também dentro do script. Ao mudar um, atualize o outro.
+Os modelos ficam em `docs/.vitepress/theme/modelos` e também dentro dos scripts: os dos sistemas no `criar-sistema.mjs` e o da visão do banco no `criar-dicionario.mjs`. Ao mudar um, atualize o outro.
 :::
 
 ### Antes de rodar
@@ -102,7 +102,7 @@ Depois, siga [Entregar ao time](#entregar-ao-time).
 2. Preencha o nome do sistema, confira o caminho e preencha a descrição, como no [padrão de nomes](#padrao-de-nomes). Deixe a visibilidade como **Private**.
 3. Dentro do subgrupo, clique em **Novo projeto › Criar projeto em branco** e crie `<sistema>-front`, com a descrição do padrão. Deixe marcado **Initialize repository with a README**.
 4. Repita o passo 3 para `<sistema>-api` e `<sistema>-execucao`.
-5. Em cada projeto, troque o README pelo [modelo](/repositorio/documentacao#modelos) e crie o arquivo `.gitlab/merge_request_templates/Default.md` com o [modelo de MR](#modelo-de-descricao-do-mr).
+5. Em cada projeto, troque o README pelo [modelo](/documentacao/sistemas#modelos) e crie o arquivo `.gitlab/merge_request_templates/Default.md` com o [modelo de MR](#modelo-de-descricao-do-mr).
 6. Coloque o mesmo [avatar](#avatar) no subgrupo e nos três projetos.
 7. Configure em cada projeto as [branches](#branches), os [merge requests](#merge-requests) e as [tags](#tags).
 8. Na execução, ligue a Wiki. No front-end e na API, desligue. Fica em **Settings › General › Visibility, project features, permissions › Wiki**.
@@ -235,20 +235,93 @@ O GitLab redireciona o endereço antigo para o novo, mas o redirecionamento some
 ## Entregar ao time
 
 1. Adicione as pessoas como membros do **subgrupo**, não de cada projeto. O responsável técnico entra como Maintainer, o restante como Developer.
-2. Avise o time que a estrutura está pronta. A partir daí, eles preenchem os READMEs e a Wiki seguindo a [Estrutura no GitLab](/repositorio/estrutura#o-que-voce-preenche).
+2. Avise o time que a estrutura está pronta. A partir daí, eles preenchem os READMEs e a Wiki seguindo a [Estrutura no GitLab](/documentacao/estrutura#o-que-voce-preenche).
+
+## Dicionário de dados
+
+O banco é um só para todos os sistemas, então o [dicionário de dados](/documentacao/banco-de-dados) tem um repositório só. Crie uma vez, não a cada sistema.
+
+```txt
+dafn/
+└── banco-de-dados/              subgrupo Banco de dados
+    └── dicionario-de-dados      README com a visão do banco e a pasta schemas/
+```
+
+### Com o script
+
+O script <a :href="withBase('/03df3a8beff7de32/criar-dicionario.mjs')" download="criar-dicionario.mjs" target="_self">criar-dicionario.mjs</a> cria o subgrupo e o projeto pela API do GitLab. Ele é separado do script dos sistemas.
+
+| O que ele faz | Detalhe |
+| --- | --- |
+| Subgrupo | `banco-de-dados`, privado, com o nome **Banco de dados** e a descrição `Documentação do banco da DAFN` |
+| Projeto | `dicionario-de-dados`, privado, com a descrição `Dicionário de dados do banco da DAFN` |
+| [README](/documentacao/banco-de-dados#visao-do-banco) | O modelo da visão do banco, igual ao da documentação |
+| Pasta `schemas/` | Com um `LEIA-ME.txt`, porque o Git não guarda pasta vazia. O time apaga o arquivo quando o primeiro schema entrar |
+| [Branches](#branches) | `producao` e `homologacao`, com `homologacao` como padrão e as duas protegidas, como nos sistemas |
+| [Merge requests](#merge-requests) | As mesmas opções dos sistemas e o [modelo de descrição do dicionário](#modelo-de-descricao-do-mr-do-dicionario) |
+| Wiki | Desligada: o dicionário fica nos arquivos, para toda mudança passar por merge request |
+| [Avatar](#avatar) | No subgrupo e no projeto, se você passar `--avatar` |
+
+Tags não são usadas: o dicionário não tem versão. O script não altera o projeto se ele já existir. Se só o subgrupo existir, cria o projeto dentro dele.
+
+Os requisitos são os mesmos do script dos sistemas, em [Antes de rodar](#antes-de-rodar). Baixe o <a :href="withBase('/03df3a8beff7de32/criar-dicionario.mjs')" download="criar-dicionario.mjs" target="_self">script</a> e, na mesma pasta, rode primeiro com `--simular`. Depois rode sem ele:
+
+::: code-group
+
+```powershell [PowerShell]
+$env:GITLAB_TOKEN = "<seu token>"
+node criar-dicionario.mjs --avatar .\avatar.png --simular
+node criar-dicionario.mjs --avatar .\avatar.png
+```
+
+```bash [Bash]
+export GITLAB_TOKEN="<seu token>"
+node criar-dicionario.mjs --avatar ./avatar.png --simular
+node criar-dicionario.mjs --avatar ./avatar.png
+```
+
+:::
+
+| Opção | Para que serve |
+| --- | --- |
+| `--avatar` | PNG do avatar, exportado do modelo do Figma. Opcional |
+| `--grupo` | Grupo onde o subgrupo é criado. Padrão: `dafn` |
+| `--simular` | Só mostra o que seria feito |
+
+Depois, siga [Entregar o dicionário](#entregar-o-dicionario).
+
+### Pelo GitLab
+
+1. No grupo **dafn**, crie o subgrupo `banco-de-dados`, com o nome **Banco de dados**, a descrição `Documentação do banco da DAFN` e a visibilidade **Private**.
+2. Dentro dele, crie o projeto `dicionario-de-dados`, com a descrição `Dicionário de dados do banco da DAFN`. Deixe marcado **Initialize repository with a README**.
+3. Troque o README pelo [modelo da visão do banco](/documentacao/banco-de-dados#visao-do-banco).
+4. Crie a pasta `schemas/` com um arquivo `LEIA-ME.txt`, porque o Git não guarda pasta vazia.
+5. Crie o arquivo `.gitlab/merge_request_templates/Default.md` com o [modelo de descrição do dicionário](#modelo-de-descricao-do-mr-do-dicionario).
+6. Configure as [branches](#branches) e os [merge requests](#merge-requests) como nos sistemas. Tags não são usadas.
+7. Desligue a Wiki em **Settings › General › Visibility, project features, permissions › Wiki**.
+8. Siga [Entregar o dicionário](#entregar-o-dicionario).
+
+#### Modelo de descrição do MR do dicionário
+
+Diferente do modelo dos sistemas: aqui não há código, tela nem `.env`.
+
+```md
+## O que muda
+
+<!-- Schemas, tabelas ou colunas descritas ou alteradas. -->
+
+## Por quê
+
+<!-- Mudança no banco de dev, descrição que estava errada, item que estava "A confirmar"... -->
 
 ## Conferência
 
-<Conferencia>
+- [ ] Conferi no banco de dev que os nomes e os tipos estão como descrevi
+- [ ] Atualizei a lista de schemas no README, se criei um arquivo de schema
+- [ ] Não há dado real nos exemplos
+```
 
-- O sistema tem um subgrupo com o nome dele, dentro do grupo dafn.
-- Dentro dele há `<sistema>-front`, `<sistema>-api` e `<sistema>-execucao`, e nada mais solto.
-- Os caminhos estão em minúsculas, com hífen, e cada projeto tem a descrição do padrão.
-- Cada projeto tem o README do modelo e o modelo de MR.
-- Cada projeto tem só `producao` e `homologacao`, as duas protegidas, com `homologacao` como padrão.
-- As tags `v*` estão protegidas e as opções de MR configuradas.
-- A Wiki está ligada só na execução.
-- Subgrupo e projetos estão com o mesmo [avatar](#avatar), do tipo certo (interno ou externo) e com a sigla sem "DAFN".
-- Os membros foram adicionados no subgrupo.
+### Entregar o dicionário
 
-</Conferencia>
+1. Adicione as pessoas como membros do subgrupo `banco-de-dados`: quem cuida do dicionário como Maintainer, o restante como Developer.
+2. Avise o time que o repositório está pronto. A partir daí, eles descrevem os schemas seguindo a página [Banco de dados](/documentacao/banco-de-dados#como-preencher).

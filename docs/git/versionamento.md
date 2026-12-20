@@ -38,14 +38,14 @@ Enquanto o sistema não foi para produção, use `0.x.y`: comece em `0.1.0` e su
 
 Cada projeto tem a própria versão e o próprio CHANGELOG. Os números não precisam bater: o front-end pode estar na 1.5.0 e a API na 2.1.0.
 
-Quando o front-end depender de uma versão nova da API, escreva isso no CHANGELOG do front-end: `Requer API 2.1.0 ou superior.` A [Wiki](/repositorio/documentacao#wiki) registra as duas na linha **Versão documentada**.
+Quando o front-end depender de uma versão nova da API, escreva isso no CHANGELOG do front-end: `Requer API 2.1.0 ou superior.` A [Wiki](/documentacao/sistemas#wiki) registra as duas na linha **Versão documentada**.
 
 ## Onde a versão aparece
 
 | Lugar | Front-end | API |
 | --- | --- | --- |
 | Arquivo do projeto | `version` no `package.json` | `version` no `pom.xml` |
-| Badge do [README](/repositorio/documentacao) | `badge/Versao/v1.5.0` | `badge/Versao/v2.1.0` |
+| Badge do [README](/documentacao/sistemas) | `badge/Versao/v1.5.0` | `badge/Versao/v2.1.0` |
 | `CHANGELOG.md` | Seção da versão | Seção da versão |
 | Tag no GitLab | `v1.5.0` | `v2.1.0` |
 
@@ -125,16 +125,3 @@ Use só as seções que tiverem itens. A data é no formato `aaaa-mm-dd`.
 ## Quem cria a tag
 
 As tags `v*` vêm protegidas: só Maintainers criam. Por isso, a tag de versão é sempre criada pelo responsável técnico.
-
-## Conferência
-
-<Conferencia>
-
-- O número segue os commits desde a última tag.
-- Arquivo do projeto, badge, CHANGELOG e tag mostram o mesmo número.
-- O CHANGELOG diz a versão mínima da API, se o front-end depender dela.
-- A tag foi criada em `producao`, depois do merge.
-- A release no GitLab tem as notas da versão.
-- A Wiki está atualizada, se a versão mudou algo descrito nela.
-
-</Conferencia>

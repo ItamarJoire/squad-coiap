@@ -160,7 +160,7 @@ API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sist
 
 - Java (JDK) 17.0.10
 - Maven 3.9.6 (já vem no projeto, pelo \`./mvnw\`)
-- Acesso ao banco de dev (PostgreSQL 15.6), pela rede interna ou VPN
+- Acesso ao banco de dev (PostgreSQL 19.0), pela rede interna ou VPN
 
 ## Configuração
 
@@ -171,13 +171,13 @@ API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sist
 |---|---|---|
 | \`DB_HOST\` | Host do PostgreSQL | \`192.0.2.15\` |
 | \`DB_PORT\` | Porta do PostgreSQL | \`5432\` |
-| \`DB_NAME\` | Nome do banco | \`vistorias_dev\` |
+| \`DB_NAME\` | Nome do banco | \`dafn\` |
 | \`DB_USER\` | Usuário do banco | Peça ao responsável técnico |
 | \`DB_PASSWORD\` | Senha do banco | Peça ao responsável técnico |
 | \`CORS_ORIGEM\` | URL do front liberada no CORS | \`http://localhost:5173\` |
 | \`LOGIN_URL\` | Login Universal, para validar o token | \`https://login-dev.exemplo.gov.br\` |
 
-Para testar, a API usa o banco de dev. Não é preciso subir banco local.
+Para testar, a API usa o banco de dev. Não é preciso subir banco local. O que é cada schema, tabela e coluna está no [dicionário de dados](https://git.iti.gov.br/dafn/banco-de-dados/dicionario-de-dados).
 
 ## Como rodar
 

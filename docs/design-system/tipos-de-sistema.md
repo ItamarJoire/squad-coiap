@@ -62,7 +62,7 @@ Os dois tipos precisam ser acessíveis. Nos externos, o cuidado é maior: o cida
 | --- | --- | --- |
 | Referência | WCAG 2.1, nível AA | WCAG 2.1, nível AA, e eMAG (Modelo de Acessibilidade em Governo Eletrônico) |
 | Tela pequena | Funciona em notebook e tablet sem quebrar | Pensada primeiro para o celular, a partir de 360 px de largura |
-| Linguagem | Os termos do negócio, como no glossário da [Wiki](/repositorio/documentacao#wiki) | Linguagem simples, sem sigla nem termo técnico sem explicação |
+| Linguagem | Os termos do negócio, como no glossário da [Wiki](/documentacao/sistemas#wiki) | Linguagem simples, sem sigla nem termo técnico sem explicação |
 | Teste | No navegador, com teclado | Em celular de verdade, com teclado e com leitor de tela |
 
 ### Para todos os sistemas
@@ -85,18 +85,3 @@ Os dois tipos precisam ser acessíveis. Nos externos, o cuidado é maior: o cida
 
 - **[Imagem do repositório](./imagem):** o avatar do sistema no GitLab tem as cores do tipo.
 - **Front-end:** o tipo define o design system e os componentes usados nas telas.
-
-## Conferência
-
-<Conferencia>
-
-- O tipo do sistema está definido: interno ou externo.
-- O front-end usa o design system do tipo.
-- Tudo funciona só com o teclado, com o foco visível.
-- O contraste do texto é de pelo menos 4,5:1, e o botão de contraste funciona na tela inteira.
-- Todo campo tem rótulo, e as imagens têm texto alternativo.
-- Externo: a tela foi testada em celular de verdade, a partir de 360 px, sem rolagem para o lado.
-- Externo: botões e links têm área de toque de pelo menos 44 × 44 px.
-- Externo: a tela foi testada com leitor de tela e usa linguagem simples.
-
-</Conferencia>

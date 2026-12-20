@@ -47,11 +47,12 @@ export default defineConfig({
     // Com "collapsed" definido, o grupo ganha a seta para abrir e fechar. false = começa aberto.
     sidebar: marcarEmConstrucao([
       {
-        text: 'Repositório',
+        text: 'Documentação',
         collapsed: false,
         items: [
-          { text: 'Estrutura no GitLab', link: '/repositorio/estrutura' },
-          { text: 'Documentação', link: '/repositorio/documentacao' }
+          { text: 'Estrutura no GitLab', link: '/documentacao/estrutura' },
+          { text: 'Sistemas', link: '/documentacao/sistemas' },
+          { text: 'Banco de dados', link: '/documentacao/banco-de-dados' }
         ]
       },
       {

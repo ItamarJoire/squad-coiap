@@ -14,7 +14,7 @@ O avatar tem três partes:
 
 O subgrupo do sistema e os três projetos (front-end, API e execução) usam o mesmo avatar. Assim, na lista do GitLab, tudo o que é do mesmo sistema aparece com a mesma imagem.
 
-O avatar já vem pronto quando a gestão cria a [estrutura](/repositorio/estrutura). O modelo fica no Figma, e só a gestão gera e troca o avatar.
+O avatar já vem pronto quando a gestão cria a [estrutura](/documentacao/estrutura). O modelo fica no Figma, e só a gestão gera e troca o avatar.
 
 As cores seguem o [tipo do sistema](./tipos-de-sistema): interno ou externo.
 

@@ -10,8 +10,12 @@
  *
  * O texto editado fica salvo só neste navegador (localStorage), para não se
  * perder ao trocar de página. "Restaurar o modelo" apaga a edição.
+ *
+ * Blocos mermaid viram diagrama na pré-visualização, como o GitLab desenha.
+ * O Mermaid só é carregado quando a pré-visualização tem diagrama.
  */
 import MarkdownIt from 'markdown-it'
+import { useData } from 'vitepress'
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 
 const props = defineProps<{
@@ -39,9 +43,39 @@ const fence = md.renderer.rules.fence!
 md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const html = fence(tokens, idx, options, env, self)
   if (tokens[idx].info.trim() !== 'mermaid') return html
-  return `<p class="nota-mermaid">Diagrama Mermaid: o GitLab desenha este bloco.</p>${html}`
+  // O código fica à mostra até o diagrama ser desenhado (e se o desenho falhar).
+  return `<div class="diagrama" data-mermaid="${md.utils.escapeHtml(tokens[idx].content)}">${html}</div>`
 }
 const previa = computed(() => md.render(texto.value))
+
+const { isDark } = useData()
+const painelPrevia = ref<HTMLElement>()
+let rodada = 0
+
+async function desenharDiagramas() {
+  const blocos = [...(painelPrevia.value?.querySelectorAll<HTMLElement>('.diagrama[data-mermaid]') ?? [])]
+  if (!blocos.length) return
+  // Uma edição ou troca de tema no meio do desenho cancela a rodada anterior.
+  const atual = ++rodada
+  const { default: mermaid } = await import('mermaid')
+  for (const [indice, bloco] of blocos.entries()) {
+    try {
+      const { svg } = await mermaid.render(`${prefixo}-diagrama-${indice}`, bloco.dataset.mermaid ?? '', {
+        config: { theme: isDark.value ? 'dark' : 'default' }
+      })
+      if (atual !== rodada) return
+      bloco.innerHTML = svg
+    } catch {
+      if (atual !== rodada) return
+      if (!bloco.querySelector('.erro-diagrama')) {
+        bloco.insertAdjacentHTML(
+          'afterbegin',
+          '<p class="erro-diagrama">Não consegui desenhar este diagrama. Confira o código abaixo.</p>'
+        )
+      }
+    }
+  }
+}
 
 onMounted(() => {
   const salvo = localStorage.getItem(chave)
@@ -64,6 +98,13 @@ type Aba = (typeof abas)[number]['id']
 const prefixo = useId()
 const ativa = ref<Aba>('editar')
 const botoesAba = ref<HTMLButtonElement[]>([])
+
+// Desenha quando a pré-visualização aparece, quando o texto muda e quando o tema troca.
+function desenharSeVisivel() {
+  if (ativa.value === 'previa') nextTick(desenharDiagramas)
+}
+watch([previa, ativa, isDark], desenharSeVisivel)
+onMounted(desenharSeVisivel)
 
 function aoTeclar(evento: KeyboardEvent, indice: number) {
   const destinos: Record<string, number> = {
@@ -174,6 +215,7 @@ function restaurar() {
 
     <div
       v-show="ativa === 'previa'"
+      ref="painelPrevia"
       :id="`${prefixo}-painel-previa`"
       role="tabpanel"
       class="painel previa"
@@ -331,10 +373,22 @@ function restaurar() {
   font-size: var(--font-size-scale-up-01);
 }
 
-.previa :deep(.nota-mermaid) {
+.previa :deep(.diagrama) {
+  margin: 16px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.previa :deep(.diagrama svg) {
+  max-width: 100%;
+  height: auto;
+}
+
+.previa :deep(.erro-diagrama) {
   margin-bottom: 4px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-danger-1);
   font-size: var(--font-size-scale-down-01);
+  text-align: left;
 }
 
 .previa :deep(pre) {

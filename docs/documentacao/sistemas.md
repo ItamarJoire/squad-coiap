@@ -1,4 +1,4 @@
-# Documentação
+# Sistemas
 
 <p class="lead">Cada sistema tem três READMEs, um em cada projeto do subgrupo, e uma Wiki. O README ensina a subir e alterar o projeto. A Wiki, no projeto de execução, explica como o sistema funciona e por quê.</p>
 
@@ -115,22 +115,3 @@ Edite o modelo na aba **Editar** e troque o que estiver entre `< >`. Nos diagram
 - **Diagrama confere com o código.** Se um fluxo foi copiado de outro sistema, refaça com o que este sistema faz de verdade.
 - **Versão em dia.** Quando uma [versão](/git/versionamento) nova chegar em produção e mudar algo descrito aqui, atualize a Wiki, a linha **Versão documentada** e o histórico.
 - **Mesmos termos.** Os termos do glossário são os mesmos usados no código e nas telas.
-
-## Conferência
-
-<Conferencia>
-
-- O título de cada README diz se é o front, a API ou a execução local.
-- O quadro do topo de cada README aponta para os outros projetos do sistema e para a Wiki.
-- O README de execução sobe o sistema inteiro, na ordem API e front, usando o banco de dev.
-- As versões da stack estão exatas.
-- O setup foi testado do zero, seguindo só o README.
-- Não há senha, token nem usuário real nos READMEs nem na Wiki.
-- Existe `.env.example`, e o `.env` está no `.gitignore`.
-- A estrutura de pastas tem no máximo 2 níveis.
-- A Wiki está no projeto `<sistema>-execucao`, na página **home**.
-- A Wiki tem contexto de negócio, perfis de acesso, glossário e pelo menos os níveis 1 e 2 do C4.
-- Os diagramas usam as cores padrão e os externos estão em cinza.
-- A versão documentada e o histórico da Wiki estão atualizados.
-
-</Conferencia>
