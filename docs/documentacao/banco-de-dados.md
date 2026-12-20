@@ -57,7 +57,9 @@ Marque **Sim** nas colunas que identificam uma pessoa ou dizem algo sobre ela: C
 
 ## Modelos
 
-Os modelos vêm preenchidos com um banco fictício, para mostrar como cada parte fica de verdade. Na aba **Editar**, troque os dados do exemplo pelos do banco. Confira na **Pré-visualização**, clique em **Copiar** e cole no arquivo do repositório. A edição fica salva só no seu navegador.
+O repositório já nasce com um dicionário de exemplo completo: a visão do banco e três schemas, `cadastro`, `vistoria` e `auditoria`, com tabelas, colunas, códigos e relacionamentos. O banco é fictício, mas cada parte está preenchida como deve ficar de verdade. Os mesmos arquivos estão abaixo.
+
+Na aba **Editar**, troque os dados do exemplo pelos do banco. Confira na **Pré-visualização**, clique em **Copiar** e cole no arquivo do repositório. A edição fica salva só no seu navegador.
 
 ### Visão do banco
 
@@ -67,9 +69,27 @@ O `README.md` do repositório. Preencha uma vez e atualize quando entrar ou sair
 
 ### Schema
 
-Um arquivo por schema, em `schemas/`, com o nome do schema: `schemas/vistoria.md`.
+Um arquivo por schema, em `schemas/`, com o nome do schema: `schemas/vistoria.md`. Cada exemplo mostra um caso diferente:
 
-<EditorModelo modelo="dicionario-schema" arquivo="vistoria.md" />
+| Exemplo | O que mostra |
+| --- | --- |
+| `vistoria` | O caso comum: tabelas ligadas entre si e a outro schema, com valores codificados |
+| `cadastro` | Tabela que aponta para ela mesma, colunas com dado pessoal e um vínculo com início e fim |
+| `auditoria` | Tabelas sem chave estrangeira e uma exceção às colunas que se repetem |
+
+<EditorModelo modelo="dicionario-schema-vistoria" arquivo="vistoria.md" />
+
+::: details Exemplo: schema cadastro
+
+<EditorModelo modelo="dicionario-schema-cadastro" arquivo="cadastro.md" />
+
+:::
+
+::: details Exemplo: schema auditoria
+
+<EditorModelo modelo="dicionario-schema-auditoria" arquivo="auditoria.md" />
+
+:::
 
 ## Como preencher
 
@@ -81,10 +101,11 @@ cd dicionario-de-dados
 git switch -c docs/schema-vistoria
 ```
 
-2. Crie `schemas/<schema>.md` a partir do [modelo de schema](#schema).
+2. Crie `schemas/<schema>.md` a partir do [modelo de schema](#schema). Se o schema real tem o mesmo nome de um exemplo, troque o conteúdo do arquivo de exemplo.
 3. Comece pelas tabelas mais usadas pelo time. As outras podem entrar em outros merge requests.
 4. Acrescente o schema no quadro **Schemas** do `README.md`.
-5. Faça o commit, envie a branch e abra o merge request, como em [Branches](/git/branches#passo-a-passo).
+5. Apague os schemas de exemplo que não existem no banco real e tire-os do quadro **Schemas**. Troque também os dados fictícios do `README.md`, como o responsável pelo dicionário.
+6. Faça o commit, envie a branch e abra o merge request, como em [Branches](/git/branches#passo-a-passo).
 
 Um schema por merge request: assim a revisão fica pequena e quem revisa consegue conferir com calma.
 
@@ -93,5 +114,6 @@ Um schema por merge request: assim a revisão fica pequena e quem revisa consegu
 - **Escreva para quem não conhece o negócio.** Em vez de `flag de status`, diga o que a coluna conta sobre a vistoria.
 - **Colunas que se repetem ficam no `README.md`.** `id`, `criado_em` e outras iguais em todas as tabelas não são descritas de novo em cada uma.
 - **Nada de dado real.** Exemplos com CPF, nome ou e-mail de verdade não entram, nem mascarados.
+- **Nada de exemplo esquecido.** O dicionário de exemplo é fictício. Um schema que não existe no banco real confunde quem lê: apague assim que o primeiro schema real entrar.
 - **Mudou no banco, muda no dicionário.** Mudou tabela, coluna ou código no banco de dev? Atualize o dicionário no mesmo dia, por merge request.
 - **Mesmos termos do negócio.** Os termos usados aqui são os do glossário da [Wiki](/documentacao/sistemas#wiki) do sistema.

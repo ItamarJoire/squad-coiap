@@ -8,7 +8,8 @@
  *   Developers e Maintainers, em producao só por Maintainers);
  * - opções de merge request (merge commit, squash sugerido, apagar a branch
  *   depois do merge, threads resolvidas antes do merge);
- * - README no modelo da visão do banco e a pasta schemas/;
+ * - dicionário de exemplo, com um banco fictício: README com a visão do banco e os
+ *   schemas cadastro, vistoria e auditoria em schemas/, para o time trocar pelo real;
  * - modelo de descrição de merge request em .gitlab/merge_request_templates;
  * - Wiki desligada: o dicionário fica nos arquivos, para passar por merge request;
  * - avatar no subgrupo e no projeto (opcional).
@@ -39,7 +40,7 @@ import { basename } from 'node:path'
 import { parseArgs } from 'node:util'
 
 const GITLAB_URL = (process.env.GITLAB_URL || 'https://git.iti.gov.br').replace(/\/+$/, '')
-const TOKEN = process.env.GITLAB_TOKEN
+const TOKEN = process.env.GITLAB_TOKEN?.trim()
 
 // Níveis de acesso da API do GitLab
 const NINGUEM = 0
@@ -79,9 +80,12 @@ const MODELO_MR = `## O que muda
 - [ ] Não há dado real nos exemplos
 `
 
-// Modelo de README igual ao de docs/.vitepress/theme/modelos/dicionario-readme.md
-// (página Banco de dados). Se mudar lá, atualize aqui.
-const MODELO_README = `# Dicionário de dados
+// O dicionário nasce preenchido com um banco fictício, para mostrar como cada parte fica
+// de verdade. O time troca pelos dados do banco real e apaga o que não existe.
+// Arquivos iguais aos de docs/.vitepress/theme/modelos (página Banco de dados).
+// Se mudar lá, atualize aqui.
+const ARQUIVOS = {
+  'README.md': `# Dicionário de dados
 
 > O que é cada schema, tabela e coluna do banco da DAFN, para que serve e por que existe. Comece por aqui e siga para o schema que você procura.
 
@@ -134,12 +138,268 @@ Estas colunas aparecem em quase todas as tabelas e significam sempre a mesma coi
 - **Mudou algo no banco de dev?** Atualize o dicionário no mesmo dia, por merge request.
 - **Não sabe o significado de algo?** Escreva \`A confirmar\` e pergunte. Não invente.
 - **Nada de dado real.** Nos exemplos, use valores fictícios.
-`
+`,
 
-// Git não guarda pasta vazia: o arquivo segura a pasta schemas/ até o primeiro schema.
-const LEIA_SCHEMAS = `Um arquivo por schema, no modelo da página Banco de dados da documentação do time.
-Quando o primeiro schema entrar, apague este arquivo.
+  'schemas/cadastro.md': `# Schema \`cadastro\`
+
+> Empresas e pessoas que os sistemas da DAFN usam em comum: as ACs e ARs, as pessoas que as representam e o vínculo entre elas.
+
+| | |
+|---|---|
+| **Por que existe** | Criado em 2019, quando cada sistema mantinha a própria lista de empresas e os dados não batiam entre eles. Fica separado porque vários sistemas usam os mesmos cadastros |
+| **Quem usa** | Credenciamento de ACs (lê e grava) · Controle de Vistorias (só lê) · Relatórios gerenciais (só lê) |
+| **Responsável** | Maria Exemplo (maria.exemplo@exemplo.gov.br) |
+
+## Tabelas
+
+| Tabela | O que guarda |
+|---|---|
+| [\`pessoa_juridica\`](#pessoa_juridica) | Cada AC ou AR, credenciada ou em análise |
+| [\`pessoa_fisica\`](#pessoa_fisica) | Cada pessoa que representa uma AC ou AR |
+| [\`representante\`](#representante) | Quem representa qual empresa, em que papel e desde quando |
+
+## Relacionamentos
+
+\`\`\`mermaid
+erDiagram
+    PESSOA_JURIDICA ||--o{ PESSOA_JURIDICA : "AC à qual a AR é vinculada"
+    PESSOA_JURIDICA ||--o{ REPRESENTANTE : "é representada por"
+    PESSOA_FISICA ||--o{ REPRESENTANTE : "representa"
+\`\`\`
+
+## \`pessoa_juridica\`
+
+| | |
+|---|---|
+| **O que é** | Uma Autoridade Certificadora (AC) ou Autoridade de Registro (AR), com a situação do credenciamento dela |
+| **Por que existe** | É a lista única das empresas da ICP-Brasil acompanhadas pela DAFN. Antes, o mesmo CNPJ aparecia com nomes diferentes em cada sistema |
+| **Quem usa** | Credenciamento de ACs (lê e grava) · Controle de Vistorias (só lê) · Relatórios gerenciais (só lê) |
+| **Relaciona com** | \`cadastro.pessoa_juridica\` (a AC de uma AR) · \`cadastro.representante\` · \`vistoria.vistoria\` |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`cnpj\` | \`char(14)\` | Não | CNPJ da empresa, só os números. Não se repete | \`00000000000000\` | Não |
+| \`razao_social\` | \`varchar(200)\` | Não | Nome oficial da empresa, como está na Receita Federal | \`Certificadora Exemplo Ltda\` | Não |
+| \`nome_fantasia\` | \`varchar(200)\` | Sim | Nome pelo qual a empresa é conhecida. Vazio se não tiver | \`Cert Exemplo\` | Não |
+| \`tipo\` | \`varchar(2)\` | Não | Se a empresa é AC ou AR. Valores abaixo | \`AR\` | Não |
+| \`ac_vinculada_id\` | \`bigint\` | Sim | A AC à qual a AR está vinculada, nesta mesma tabela. Vazio quando a empresa é uma AC | \`57\` | Não |
+| \`situacao\` | \`smallint\` | Não | Em que ponto está o credenciamento. Valores abaixo | \`2\` | Não |
+| \`uf\` | \`char(2)\` | Não | Estado da sede | \`DF\` | Não |
+| \`municipio\` | \`varchar(100)\` | Não | Município da sede | \`Brasília\` | Não |
+| \`credenciada_em\` | \`date\` | Sim | Data da publicação do credenciamento. Vazio enquanto está em análise | \`2021-08-16\` | Não |
+
+Valores de \`tipo\`:
+
+| Valor | Significado |
+|---|---|
+| \`AC\` | Autoridade Certificadora: emite os certificados digitais |
+| \`AR\` | Autoridade de Registro: atende quem pede o certificado e confere os documentos, em nome de uma AC |
+
+Valores de \`situacao\`:
+
+| Valor | Significado |
+|---|---|
+| \`1\` | Em análise: pediu o credenciamento e aguarda a decisão |
+| \`2\` | Credenciada: pode operar |
+| \`3\` | Suspensa: não pode operar até resolver as pendências |
+| \`4\` | Descredenciada: saiu da ICP-Brasil. A linha fica para o histórico |
+
+## \`pessoa_fisica\`
+
+| | |
+|---|---|
+| **O que é** | Uma pessoa que representa uma AC ou AR perante o ITI |
+| **Por que existe** | As notificações e os documentos do credenciamento são enviados para uma pessoa, e não para a empresa. A mesma pessoa pode representar mais de uma empresa |
+| **Quem usa** | Credenciamento de ACs (lê e grava) · Controle de Vistorias (só lê) |
+| **Relaciona com** | \`cadastro.representante\` |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`cpf\` | \`char(11)\` | Não | CPF da pessoa, só os números. Não se repete | \`00000000000\` | **Sim** |
+| \`nome\` | \`varchar(200)\` | Não | Nome completo | \`Ana Fictícia da Silva\` | **Sim** |
+| \`email\` | \`varchar(200)\` | Não | E-mail para onde vão as notificações | \`ana.ficticia@exemplo.com.br\` | **Sim** |
+| \`telefone\` | \`varchar(11)\` | Sim | Telefone com DDD, só os números | \`61900000000\` | **Sim** |
+
+## \`representante\`
+
+| | |
+|---|---|
+| **O que é** | O vínculo entre uma pessoa e uma empresa: quem representa quem, em que papel e por quanto tempo |
+| **Por que existe** | Os representantes mudam com o tempo. Guardar o início e o fim de cada vínculo mostra quem respondia pela empresa em cada data, o que é pedido nas vistorias |
+| **Quem usa** | Credenciamento de ACs (lê e grava) · Controle de Vistorias (só lê) |
+| **Relaciona com** | \`cadastro.pessoa_juridica\` · \`cadastro.pessoa_fisica\` |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`pessoa_juridica_id\` | \`bigint\` | Não | A empresa representada, em \`cadastro.pessoa_juridica\` | \`318\` | Não |
+| \`pessoa_fisica_id\` | \`bigint\` | Não | A pessoa que representa, em \`cadastro.pessoa_fisica\` | \`904\` | Não |
+| \`papel\` | \`varchar(20)\` | Não | O que a pessoa faz pela empresa. Valores abaixo | \`RESPONSAVEL_LEGAL\` | Não |
+| \`inicio\` | \`date\` | Não | Quando o vínculo começou | \`2023-02-01\` | Não |
+| \`fim\` | \`date\` | Sim | Quando o vínculo terminou. Vazio enquanto a pessoa ainda representa a empresa | \`2025-06-30\` | Não |
+
+Valores de \`papel\`:
+
+| Valor | Significado |
+|---|---|
+| \`RESPONSAVEL_LEGAL\` | Responde legalmente pela empresa e assina os documentos do credenciamento. Só um ativo por empresa |
+| \`CONTATO_TECNICO\` | Recebe as dúvidas técnicas e acompanha as vistorias |
+`,
+
+  'schemas/vistoria.md': `# Schema \`vistoria\`
+
+> Vistorias às Autoridades Certificadoras (ACs) e às Autoridades de Registro (ARs), do agendamento ao resultado.
+
+| | |
+|---|---|
+| **Por que existe** | Criado em 2022, quando as vistorias deixaram de ser controladas em planilha. Fica separado de \`cadastro\` porque só o processo de vistoria usa estas tabelas |
+| **Quem usa** | Controle de Vistorias (lê e grava) · Relatórios gerenciais (só lê) |
+| **Responsável** | Maria Exemplo (maria.exemplo@exemplo.gov.br) |
+
+## Tabelas
+
+| Tabela | O que guarda |
+|---|---|
+| [\`vistoria\`](#vistoria) | Cada vistoria a uma AC ou AR |
+| [\`agendamento\`](#agendamento) | Cada data proposta para uma vistoria |
+
+## Relacionamentos
+
+\`\`\`mermaid
+erDiagram
+    PESSOA_JURIDICA ||--o{ VISTORIA : "é vistoriada em"
+    VISTORIA ||--o{ AGENDAMENTO : "tem"
+\`\`\`
+
+\`pessoa_juridica\` fica no schema [\`cadastro\`](cadastro.md).
+
+## \`vistoria\`
+
+| | |
+|---|---|
+| **O que é** | Uma vistoria a uma AC ou AR: quem é vistoriado, por quê, em que situação está e qual foi o resultado |
+| **Por que existe** | A Portaria ITI nº 00/0000 (fictícia) exige o registro de cada vistoria. Pedido na issue #12 |
+| **Quem usa** | Controle de Vistorias (lê e grava) · Relatórios gerenciais (só lê) |
+| **Relaciona com** | \`cadastro.pessoa_juridica\` (quem é vistoriado) · \`vistoria.agendamento\` (as datas) |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`pessoa_juridica_id\` | \`bigint\` | Não | A AC ou AR vistoriada, em \`cadastro.pessoa_juridica\` | \`318\` | Não |
+| \`motivo\` | \`varchar(30)\` | Não | Por que a vistoria foi aberta. Valores abaixo | \`PERIODICA\` | Não |
+| \`situacao\` | \`smallint\` | Não | Em que ponto a vistoria está. Valores abaixo | \`2\` | Não |
+| \`responsavel_cpf\` | \`char(11)\` | Sim | CPF de quem conduz a vistoria. Vazio até alguém ser designado | \`00000000000\` | **Sim** |
+| \`resultado\` | \`text\` | Sim | Conclusão escrita por quem conduziu. Vazio até a vistoria terminar | \`Sem pendências.\` | Não |
+
+Valores de \`situacao\`:
+
+| Valor | Significado |
+|---|---|
+| \`1\` | Aberta, ainda sem data |
+| \`2\` | Agendada |
+| \`3\` | Concluída |
+| \`9\` | Cancelada |
+
+Valores de \`motivo\`:
+
+| Valor | Significado |
+|---|---|
+| \`PERIODICA\` | Vistoria de rotina, prevista no calendário |
+| \`DENUNCIA\` | Aberta a partir de uma denúncia |
+
+## \`agendamento\`
+
+| | |
+|---|---|
+| **O que é** | Cada data proposta para uma vistoria. Uma vistoria pode ter várias, até uma ser confirmada |
+| **Por que existe** | A AC pode recusar a data e propor outra. Guardar todas mostra quantas vezes a vistoria foi remarcada |
+| **Quem usa** | Controle de Vistorias (lê e grava) |
+| **Relaciona com** | \`vistoria.vistoria\` |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`vistoria_id\` | \`bigint\` | Não | A vistoria, em \`vistoria.vistoria\` | \`1042\` | Não |
+| \`data_proposta\` | \`date\` | Não | A data proposta | \`2026-03-10\` | Não |
+| \`confirmada\` | \`boolean\` | Não | \`true\` na data que valeu. Só uma por vistoria | \`false\` | Não |
+`,
+
+  'schemas/auditoria.md': `# Schema \`auditoria\`
+
+> Quem fez o quê e quando, em todos os schemas: cada inclusão, alteração e exclusão de linha, e cada entrada nos sistemas.
+
+| | |
+|---|---|
+| **Por que existe** | Criado em 2023, por recomendação da auditoria interna (fictícia), para saber quem alterou cada dado. Fica separado para os sistemas só gravarem aqui: nenhum sistema altera nem apaga o histórico |
+| **Quem usa** | Todos os sistemas da DAFN (só gravam) · Relatórios gerenciais (só lê) · CITEC, em investigação de incidente (só lê) |
+| **Responsável** | João Fictício (joao.ficticio@exemplo.gov.br) |
+
+## Tabelas
+
+| Tabela | O que guarda |
+|---|---|
+| [\`alteracao\`](#alteracao) | Cada inclusão, alteração ou exclusão de linha, em qualquer schema |
+| [\`acesso\`](#acesso) | Cada tentativa de entrar num sistema, com ou sem sucesso |
+
+## Relacionamentos
+
+As tabelas não têm chave estrangeira. \`alteracao\` aponta para qualquer tabela do banco pelo nome do schema, o nome da tabela e o \`id\` da linha. Assim o histórico continua lá mesmo quando a linha original é apagada.
+
+> **Exceção às colunas que se repetem:** as duas tabelas têm \`id\` e \`criado_em\`, mas não têm \`atualizado_em\` nem \`ativo\`. Um registro de auditoria nunca muda nem é desativado.
+
+## \`alteracao\`
+
+| | |
+|---|---|
+| **O que é** | Uma mudança numa linha de qualquer tabela: o que era antes, o que ficou depois, quem fez e por qual sistema |
+| **Por que existe** | Responde "quem mudou este dado, e quando?" sem depender do log de cada sistema, que é apagado depois de 90 dias |
+| **Quem usa** | Todos os sistemas da DAFN (só gravam) · Relatórios gerenciais (só lê) |
+| **Relaciona com** | Qualquer tabela, por \`schema_nome\`, \`tabela_nome\` e \`linha_id\` |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`schema_nome\` | \`varchar(63)\` | Não | Schema da tabela alterada | \`vistoria\` | Não |
+| \`tabela_nome\` | \`varchar(63)\` | Não | Tabela alterada | \`vistoria\` | Não |
+| \`linha_id\` | \`bigint\` | Não | O \`id\` da linha alterada | \`1042\` | Não |
+| \`acao\` | \`char(1)\` | Não | O que foi feito com a linha. Valores abaixo | \`U\` | Não |
+| \`antes\` | \`jsonb\` | Sim | A linha antes da mudança, com todas as colunas. Vazio numa inclusão | \`{"situacao": 1}\` | Pode ter |
+| \`depois\` | \`jsonb\` | Sim | A linha depois da mudança. Vazio numa exclusão | \`{"situacao": 2}\` | Pode ter |
+| \`usuario_cpf\` | \`char(11)\` | Sim | CPF de quem fez a mudança. Vazio quando foi uma rotina automática | \`00000000000\` | **Sim** |
+| \`sistema\` | \`varchar(50)\` | Não | O sistema ou a rotina que fez a mudança | \`controle-vistorias\` | Não |
+
+Valores de \`acao\`:
+
+| Valor | Significado |
+|---|---|
+| \`I\` | Inclusão: a linha foi criada |
+| \`U\` | Alteração: uma ou mais colunas mudaram |
+| \`D\` | Exclusão definitiva. É rara: o normal é desativar a linha com \`ativo = false\` |
+
+\`antes\` e \`depois\` copiam a linha inteira. Se a tabela tem dado pessoal, ele aparece aqui também: trate esta tabela com o mesmo cuidado que a original.
+
+## \`acesso\`
+
+| | |
+|---|---|
+| **O que é** | Uma tentativa de entrar num sistema da DAFN, com o resultado |
+| **Por que existe** | Mostra tentativas repetidas de entrada e de onde vieram. A CITEC usa nas investigações de incidente |
+| **Quem usa** | Todos os sistemas da DAFN (só gravam) · CITEC (só lê) |
+| **Relaciona com** | Nenhuma tabela |
+
+| Coluna | Tipo | Aceita vazio? | O que significa | Exemplo | Dado pessoal? |
+|---|---|---|---|---|---|
+| \`usuario_cpf\` | \`char(11)\` | Não | CPF de quem tentou entrar | \`00000000000\` | **Sim** |
+| \`sistema\` | \`varchar(50)\` | Não | O sistema em que a pessoa tentou entrar | \`controle-vistorias\` | Não |
+| \`ip\` | \`inet\` | Não | Endereço IP de onde veio a tentativa | \`10.0.0.25\` | **Sim** |
+| \`sucesso\` | \`boolean\` | Não | \`true\` quando a pessoa entrou | \`false\` | Não |
+| \`motivo_falha\` | \`varchar(30)\` | Sim | Por que a entrada foi recusada. Vazio quando deu certo. Valores abaixo | \`SEM_PERFIL\` | Não |
+
+Valores de \`motivo_falha\`:
+
+| Valor | Significado |
+|---|---|
+| \`SEM_PERFIL\` | A pessoa entrou pelo gov.br, mas não tem perfil no sistema |
+| \`PERFIL_INATIVO\` | A pessoa tem perfil, mas ele foi desativado |
+| \`NIVEL_INSUFICIENTE\` | A conta gov.br não tem o nível exigido pelo sistema |
 `
+}
 
 const { values: args } = parseArgs({
   options: {
@@ -152,9 +412,16 @@ const { values: args } = parseArgs({
 
 const enc = encodeURIComponent
 
+// Interrompe o script: o main().catch mostra a mensagem. Não use process.exit aqui:
+// no Windows, sair logo depois de um fetch derruba o Node com "Assertion failed".
 function sair(mensagem) {
-  console.error(`\nErro: ${mensagem}\n`)
-  process.exit(1)
+  throw new Error(mensagem)
+}
+
+// O que fazer nos erros de acesso mais comuns do GitLab
+const AJUDA_ERRO = {
+  401: 'O GitLab não aceitou o token: ele está errado, expirou ou foi revogado. Crie outro em Edit profile › Access tokens, com o escopo "api", defina de novo a variável GITLAB_TOKEN neste mesmo terminal e rode outra vez.',
+  403: 'O token é válido, mas não tem permissão. Confira se ele tem o escopo "api" e se você pode criar subgrupos e projetos no grupo.'
 }
 
 async function api(metodo, caminho, corpo) {
@@ -182,7 +449,10 @@ async function api(metodo, caminho, corpo) {
 
   if (!resposta.ok) {
     const detalhe = dados?.message ?? dados?.error ?? dados
-    const erro = new Error(`${metodo} ${caminho} respondeu ${resposta.status}: ${JSON.stringify(detalhe)}`)
+    const ajuda = AJUDA_ERRO[resposta.status]
+    const erro = new Error(
+      `${metodo} ${caminho} respondeu ${resposta.status}: ${JSON.stringify(detalhe)}${ajuda ? `\n\n${ajuda}` : ''}`
+    )
     erro.status = resposta.status
     throw erro
   }
@@ -235,13 +505,17 @@ async function criarProjeto({ grupo, subgrupo, avatar }) {
   const id = projeto.id
 
   // Tudo entra em producao antes de criar homologacao, para as duas nascerem iguais.
-  console.log('  Adicionando o README, a pasta schemas/ e o modelo de merge request')
+  console.log('  Adicionando o dicionário de exemplo e o modelo de merge request')
   await api('POST', `/projects/${id}/repository/commits`, {
     branch: 'producao',
-    commit_message: 'docs: adiciona README, pasta de schemas e modelo de merge request',
+    commit_message: 'docs: adiciona dicionário de exemplo e modelo de merge request',
     actions: [
-      { action: 'update', file_path: 'README.md', content: MODELO_README },
-      { action: 'create', file_path: 'schemas/LEIA-ME.txt', content: LEIA_SCHEMAS },
+      ...Object.entries(ARQUIVOS).map(([caminho, conteudo]) => ({
+        // O README já existe (initialize_with_readme): é trocado. Os schemas são novos.
+        action: caminho === 'README.md' ? 'update' : 'create',
+        file_path: caminho,
+        content: conteudo
+      })),
       { action: 'create', file_path: '.gitlab/merge_request_templates/Default.md', content: MODELO_MR }
     ]
   })
@@ -285,6 +559,7 @@ async function main() {
 
   if (typeof fetch !== 'function' || typeof FormData !== 'function') sair('use o Node 18 ou superior.')
   if (!TOKEN && !args.simular) sair('defina a variável GITLAB_TOKEN com um token pessoal de escopo "api".')
+  if (TOKEN?.includes('<') && !args.simular) sair('a variável GITLAB_TOKEN ainda está com o texto de exemplo. Troque pelo seu token, sem os sinais < e >.')
 
   let avatar = null
   if (args.avatar) {
@@ -328,4 +603,7 @@ async function main() {
   console.log('\nFalta só adicionar as pessoas como membros do subgrupo banco-de-dados.\n')
 }
 
-main().catch((erro) => sair(erro.message))
+main().catch((erro) => {
+  console.error(`\nErro: ${erro.message}\n`)
+  process.exitCode = 1
+})

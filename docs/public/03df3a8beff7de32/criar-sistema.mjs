@@ -42,7 +42,7 @@ import { basename } from 'node:path'
 import { parseArgs } from 'node:util'
 
 const GITLAB_URL = (process.env.GITLAB_URL || 'https://git.iti.gov.br').replace(/\/+$/, '')
-const TOKEN = process.env.GITLAB_TOKEN
+const TOKEN = process.env.GITLAB_TOKEN?.trim()
 
 // Níveis de acesso da API do GitLab
 const NINGUEM = 0
@@ -281,9 +281,16 @@ function paraCaminho(texto) {
     .replace(/^-+|-+$/g, '')
 }
 
+// Interrompe o script: o main().catch mostra a mensagem. Não use process.exit aqui:
+// no Windows, sair logo depois de um fetch derruba o Node com "Assertion failed".
 function sair(mensagem) {
-  console.error(`\nErro: ${mensagem}\n`)
-  process.exit(1)
+  throw new Error(mensagem)
+}
+
+// O que fazer nos erros de acesso mais comuns do GitLab
+const AJUDA_ERRO = {
+  401: 'O GitLab não aceitou o token: ele está errado, expirou ou foi revogado. Crie outro em Edit profile › Access tokens, com o escopo "api", defina de novo a variável GITLAB_TOKEN neste mesmo terminal e rode outra vez.',
+  403: 'O token é válido, mas não tem permissão. Confira se ele tem o escopo "api" e se você pode criar subgrupos e projetos no grupo.'
 }
 
 async function api(metodo, caminho, corpo) {
@@ -311,7 +318,10 @@ async function api(metodo, caminho, corpo) {
 
   if (!resposta.ok) {
     const detalhe = dados?.message ?? dados?.error ?? dados
-    const erro = new Error(`${metodo} ${caminho} respondeu ${resposta.status}: ${JSON.stringify(detalhe)}`)
+    const ajuda = AJUDA_ERRO[resposta.status]
+    const erro = new Error(
+      `${metodo} ${caminho} respondeu ${resposta.status}: ${JSON.stringify(detalhe)}${ajuda ? `\n\n${ajuda}` : ''}`
+    )
     erro.status = resposta.status
     throw erro
   }
@@ -433,6 +443,7 @@ async function main() {
   if (typeof fetch !== 'function' || typeof FormData !== 'function') sair('use o Node 18 ou superior.')
   if (!args.nome) sair('informe o nome do sistema com --nome "Nome do Sistema".')
   if (!TOKEN && !args.simular) sair('defina a variável GITLAB_TOKEN com um token pessoal de escopo "api".')
+  if (TOKEN?.includes('<') && !args.simular) sair('a variável GITLAB_TOKEN ainda está com o texto de exemplo. Troque pelo seu token, sem os sinais < e >.')
 
   const caminho = args.caminho ? paraCaminho(args.caminho) : paraCaminho(args.nome)
   if (!caminho) sair('não consegui montar o caminho a partir do nome. Use --caminho.')
@@ -481,4 +492,7 @@ async function main() {
   console.log('\nFalta só adicionar as pessoas como membros do subgrupo.\n')
 }
 
-main().catch((erro) => sair(erro.message))
+main().catch((erro) => {
+  console.error(`\nErro: ${erro.message}\n`)
+  process.exitCode = 1
+})

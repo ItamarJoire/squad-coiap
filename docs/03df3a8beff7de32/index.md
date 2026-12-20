@@ -56,7 +56,7 @@ Ele não altera um projeto que já existe. Se o subgrupo já existir, cria dentr
 Nos projetos criados pelo script, o README já vem com o nome do sistema, os links entre os projetos e a versão `v0.1.0`. O resto ainda é do sistema fictício do modelo (pessoas, IPs, variáveis, comandos e o endereço do Outline): o time troca pelos dados reais.
 
 ::: warning Mudou um modelo de README?
-Os modelos ficam em `docs/.vitepress/theme/modelos` e também dentro dos scripts: os dos sistemas no `criar-sistema.mjs` e o da visão do banco no `criar-dicionario.mjs`. Ao mudar um, atualize o outro.
+Os modelos ficam em `docs/.vitepress/theme/modelos` e também dentro dos scripts: os dos sistemas no `criar-sistema.mjs` e os do dicionário (visão do banco e schemas de exemplo) no `criar-dicionario.mjs`. Ao mudar um, atualize o outro.
 :::
 
 ### Antes de rodar
@@ -255,8 +255,7 @@ O script <a :href="withBase('/03df3a8beff7de32/criar-dicionario.mjs')" download=
 | --- | --- |
 | Subgrupo | `banco-de-dados`, privado, com o nome **Banco de dados** e a descrição `Documentação do banco da DAFN` |
 | Projeto | `dicionario-de-dados`, privado, com a descrição `Dicionário de dados do banco da DAFN` |
-| [README](/documentacao/banco-de-dados#visao-do-banco) | O modelo da visão do banco, igual ao da documentação |
-| Pasta `schemas/` | Com um `LEIA-ME.txt`, porque o Git não guarda pasta vazia. O time apaga o arquivo quando o primeiro schema entrar |
+| [Dicionário de exemplo](/documentacao/banco-de-dados#modelos) | Um banco fictício completo, igual aos modelos da documentação: o `README.md` com a visão do banco e os schemas `cadastro`, `vistoria` e `auditoria` em `schemas/`. O time troca pelos dados reais e apaga o que não existe |
 | [Branches](#branches) | `producao` e `homologacao`, com `homologacao` como padrão e as duas protegidas, como nos sistemas |
 | [Merge requests](#merge-requests) | As mesmas opções dos sistemas e o [modelo de descrição do dicionário](#modelo-de-descricao-do-mr-do-dicionario) |
 | Wiki | Desligada: o dicionário fica nos arquivos, para toda mudança passar por merge request |
@@ -295,7 +294,7 @@ Depois, siga [Entregar o dicionário](#entregar-o-dicionario).
 1. No grupo **dafn**, crie o subgrupo `banco-de-dados`, com o nome **Banco de dados**, a descrição `Documentação do banco da DAFN` e a visibilidade **Private**.
 2. Dentro dele, crie o projeto `dicionario-de-dados`, com a descrição `Dicionário de dados do banco da DAFN`. Deixe marcado **Initialize repository with a README**.
 3. Troque o README pelo [modelo da visão do banco](/documentacao/banco-de-dados#visao-do-banco).
-4. Crie a pasta `schemas/` com um arquivo `LEIA-ME.txt`, porque o Git não guarda pasta vazia.
+4. Crie a pasta `schemas/` com os três [schemas de exemplo](/documentacao/banco-de-dados#schema): `cadastro.md`, `vistoria.md` e `auditoria.md`.
 5. Crie o arquivo `.gitlab/merge_request_templates/Default.md` com o [modelo de descrição do dicionário](#modelo-de-descricao-do-mr-do-dicionario).
 6. Configure as [branches](#branches) e os [merge requests](#merge-requests) como nos sistemas. Tags não são usadas.
 7. Desligue a Wiki em **Settings › General › Visibility, project features, permissions › Wiki**.
@@ -324,4 +323,4 @@ Diferente do modelo dos sistemas: aqui não há código, tela nem `.env`.
 ### Entregar o dicionário
 
 1. Adicione as pessoas como membros do subgrupo `banco-de-dados`: quem cuida do dicionário como Maintainer, o restante como Developer.
-2. Avise o time que o repositório está pronto. A partir daí, eles descrevem os schemas seguindo a página [Banco de dados](/documentacao/banco-de-dados#como-preencher).
+2. Avise o time que o repositório está pronto e que ele vem com um exemplo fictício. A partir daí, eles trocam o exemplo pelos schemas reais seguindo a página [Banco de dados](/documentacao/banco-de-dados#como-preencher).
