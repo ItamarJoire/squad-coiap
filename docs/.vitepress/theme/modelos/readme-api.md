@@ -9,7 +9,7 @@
 | **Dono do produto** | João Fictício (joao.ficticio@exemplo.gov.br) |
 | **Situação** | Em desenvolvimento |
 | **Front** | [controle-vistorias-front](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-front) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sistema inteiro, veja o [projeto de execução](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao).
 

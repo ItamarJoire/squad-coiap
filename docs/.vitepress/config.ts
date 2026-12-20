@@ -6,22 +6,19 @@ const nome = 'Squad COIAP'
 // em BASE_PATH. Rodando local, fica na raiz.
 const base = process.env.BASE_PATH ?? '/'
 
-// Seções que aparecem no menu, mas ainda não abrem: o time vê o que vem por aí sem
-// perder o foco. Para liberar uma seção, tire a pasta daqui e o emConstrucao() do menu.
-const pastasEmConstrucao = ['git/']
+// Páginas que aparecem no menu, mas ainda não abrem: o time vê o que vem por aí sem
+// perder o foco. Para liberar uma página, basta tirá-la desta lista.
+const paginasEmConstrucao = ['git/commits', 'git/merge-requests', 'git/versionamento']
 const estaEmConstrucao = (caminho: string) =>
-  pastasEmConstrucao.some((pasta) => caminho.startsWith(pasta))
+  paginasEmConstrucao.includes(caminho.replace(/^\//, '').replace(/\.md$/, ''))
 
-// Grupo do menu com selo "Em construção" e itens sem link.
-function emConstrucao(grupo: DefaultTheme.SidebarItem): DefaultTheme.SidebarItem {
-  return {
-    ...grupo,
-    text: `${grupo.text} <span class="selo-em-construcao">Em construção</span>`,
-    items: grupo.items?.map(({ link, ...item }) => ({
-      ...item,
-      text: `<span class="item-bloqueado">${item.text}</span>`
-    }))
-  }
+// No menu, a página em construção fica sem link, apagada e com cadeado.
+function marcarEmConstrucao(itens: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarItem[] {
+  return itens.map(({ link, ...item }) => {
+    if (item.items) return { ...item, link, items: marcarEmConstrucao(item.items) }
+    if (!link || !estaEmConstrucao(link)) return { ...item, link }
+    return { ...item, text: `<span class="item-bloqueado" title="Em construção">${item.text}</span>` }
+  })
 }
 
 export default defineConfig({
@@ -29,7 +26,7 @@ export default defineConfig({
   title: nome,
   // Aba no padrão dos sistemas da DAFN: "Página • Sistema - ITI"
   titleTemplate: `:title • ${nome} - ITI`,
-  description: 'Padrões da COIAP/DAFN para criar e manter os sistemas da equipe.',
+  description: 'Padrões da COIAP/DAFN para preencher e manter os repositórios dos sistemas da equipe.',
   base,
   // O head não recebe o base sozinho, por isso o caminho vai montado.
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
@@ -48,18 +45,24 @@ export default defineConfig({
 
     // A mesma barra lateral em todas as páginas, com as seções em ordem de uso.
     // Com "collapsed" definido, o grupo ganha a seta para abrir e fechar. false = começa aberto.
-    sidebar: [
+    sidebar: marcarEmConstrucao([
       {
-        text: 'Criando repositório',
+        text: 'Repositório',
         collapsed: false,
         items: [
           { text: 'Estrutura no GitLab', link: '/repositorio/estrutura' },
-          { text: 'Documentação', link: '/repositorio/documentacao' },
-          { text: 'Wiki', link: '/repositorio/wiki' },
-          { text: 'Imagem do repositório', link: '/repositorio/imagem' }
+          { text: 'Documentação', link: '/repositorio/documentacao' }
         ]
       },
-      emConstrucao({
+      {
+        text: 'Design System',
+        collapsed: false,
+        items: [
+          { text: 'Tipos de sistema', link: '/design-system/tipos-de-sistema' },
+          { text: 'Imagem do repositório', link: '/design-system/imagem' }
+        ]
+      },
+      {
         text: 'Fluxo no Git',
         collapsed: false,
         items: [
@@ -68,8 +71,8 @@ export default defineConfig({
           { text: 'Merge requests', link: '/git/merge-requests' },
           { text: 'Versionamento', link: '/git/versionamento' }
         ]
-      })
-    ],
+      }
+    ]),
 
     search: {
       provider: 'local',

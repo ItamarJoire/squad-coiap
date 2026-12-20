@@ -14,8 +14,8 @@ const { page } = useData()
         Esta parte ainda está sendo escrita e pode mudar. Ela fica no menu para você saber o que vem
         por aí, mas só abre quando estiver pronta.
       </p>
-      <p class="texto">Por enquanto, o foco é a criação do repositório.</p>
-      <a class="botao" :href="withBase('/repositorio/estrutura')">Ir para Criando repositório</a>
+      <p class="texto">Por enquanto, o foco é preencher o repositório e seguir o fluxo de branches.</p>
+      <a class="botao" :href="withBase('/git/branches')">Ir para Branches</a>
     </div>
   </div>
 </template>

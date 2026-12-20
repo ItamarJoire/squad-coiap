@@ -1,6 +1,6 @@
 # Versionamento
 
-<p class="lead">Front-end e API têm versões próprias, no formato SemVer (1.4.2). A versão é definida na promoção para homologação e vira tag quando chega em produção.</p>
+<p class="lead">Front-end e API têm versões próprias, no formato SemVer (1.4.2). A versão é definida antes da promoção para produção e vira tag quando chega lá.</p>
 
 ## O número
 
@@ -22,7 +22,7 @@ Quando uma parte sobe, as da direita voltam a zero: de 1.4.2, uma funcionalidade
 Para decidir, olhe os [commits](./commits) desde a última tag. Vale o de maior peso:
 
 ```bash
-git log v1.4.2..dev --oneline
+git log v1.4.2..homologacao --oneline
 ```
 
 ### O que quebra compatibilidade
@@ -38,7 +38,7 @@ Enquanto o sistema não foi para produção, use `0.x.y`: comece em `0.1.0` e su
 
 Cada projeto tem a própria versão e o próprio CHANGELOG. Os números não precisam bater: o front-end pode estar na 1.5.0 e a API na 2.1.0.
 
-Quando o front-end depender de uma versão nova da API, escreva isso no CHANGELOG do front-end: `Requer API 2.1.0 ou superior.` A [Wiki](/repositorio/wiki) registra as duas na linha **Versão documentada**.
+Quando o front-end depender de uma versão nova da API, escreva isso no CHANGELOG do front-end: `Requer API 2.1.0 ou superior.` A [Wiki](/repositorio/documentacao#wiki) registra as duas na linha **Versão documentada**.
 
 ## Onde a versão aparece
 
@@ -53,10 +53,12 @@ Os quatro mudam juntos, no mesmo MR.
 
 ## Passo a passo
 
-### Na promoção para homologação
+### Antes da promoção
+
+Quando o que está em `homologacao` estiver validado e pronto para produção:
 
 1. Defina o número olhando os commits desde a última tag.
-2. Numa branch `chore/versao-1.5.0`, atualize o arquivo do projeto, o badge e o CHANGELOG:
+2. Numa branch `chore/versao-1.5.0`, criada a partir de `homologacao`, atualize o arquivo do projeto, o badge e o CHANGELOG:
 
 ::: code-group
 
@@ -70,30 +72,29 @@ npm version 1.5.0 --no-git-tag-version
 
 :::
 
-3. Faça o commit `chore: prepara a versão 1.5.0` e abra o MR para `dev`.
-4. Depois do merge, abra o MR de `dev` para `homologacao`: `Versão 1.5.0 para homologação`.
+3. Faça o commit `chore: prepara a versão 1.5.0` e abra o MR para `homologacao`.
 
-Se a homologação reprovar, corrija em `dev` com um MR de tarefa e promova de novo. A versão continua 1.5.0 até chegar em produção.
+Se algo reprovar depois disso, corrija com um MR de mudança para `homologacao`. A versão continua 1.5.0 até chegar em produção.
 
 ### Na ida para produção
 
-1. Com o aceite do dono do produto, abra o MR de `homologacao` para `main`: `Versão 1.5.0 para produção`.
-2. Depois do merge, crie a tag em `main`:
+1. Com o aceite do dono do produto, abra o MR de `homologacao` para `producao`: `Versão 1.5.0 para produção`.
+2. Depois do merge, crie a tag em `producao`:
 
 ```bash
-git switch main
+git switch producao
 git pull
 git tag -a v1.5.0 -m "Versão 1.5.0"
 git push origin v1.5.0
 ```
 
-Ou pelo GitLab: **Code › Tags › New tag**, criada a partir de `main`.
+Ou pelo GitLab: **Code › Tags › New tag**, criada a partir de `producao`.
 
 3. Em **Deploy › Releases › New release**, escolha a tag e cole a seção da versão no CHANGELOG.
 
 ### Correção urgente
 
-Na branch `hotfix/...`, suba só o PATCH (1.5.0 → 1.5.1) e atualize o CHANGELOG. Depois do merge em `main`, crie a tag `v1.5.1`. O resto segue a [correção urgente em produção](./branches#correcao-urgente-em-producao).
+Na branch `hotfix/...`, suba só o PATCH (1.5.0 → 1.5.1) e atualize o CHANGELOG. Depois do merge em `producao`, crie a tag `v1.5.1`. O resto segue a [correção urgente em produção](./branches#correcao-urgente-em-producao).
 
 ## CHANGELOG
 
@@ -121,9 +122,9 @@ Requer API 2.1.0 ou superior.
 
 Use só as seções que tiverem itens. A data é no formato `aaaa-mm-dd`.
 
-## Como configurar no GitLab
+## Quem cria a tag
 
-Em **Settings › Repository › Protected tags**, proteja `v*` com **Allowed to create: Maintainers**. Assim, só o responsável técnico cria tags de versão.
+As tags `v*` vêm protegidas: só Maintainers criam. Por isso, a tag de versão é sempre criada pelo responsável técnico.
 
 ## Conferência
 
@@ -132,7 +133,7 @@ Em **Settings › Repository › Protected tags**, proteja `v*` com **Allowed to
 - O número segue os commits desde a última tag.
 - Arquivo do projeto, badge, CHANGELOG e tag mostram o mesmo número.
 - O CHANGELOG diz a versão mínima da API, se o front-end depender dela.
-- A tag foi criada em `main`, depois do merge.
+- A tag foi criada em `producao`, depois do merge.
 - A release no GitLab tem as notas da versão.
 - A Wiki está atualizada, se a versão mudou algo descrito nela.
 

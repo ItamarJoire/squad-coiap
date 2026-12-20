@@ -9,7 +9,7 @@
 | **Dono do produto** | João Fictício (joao.ficticio@exemplo.gov.br) |
 | **Situação** | Em desenvolvimento |
 | **API** | [controle-vistorias-api](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-api) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 Aplicação web em React 18 + TypeScript + Vite. Este README cobre só o front. Para subir o sistema inteiro, veja o [projeto de execução](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao).
 

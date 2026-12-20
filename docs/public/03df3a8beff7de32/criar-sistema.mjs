@@ -3,16 +3,16 @@
  * Cria no GitLab o subgrupo de um sistema, com os projetos <sistema>-front,
  * <sistema>-api e <sistema>-execucao já no padrão da DAFN:
  *
- * - branches main, homologacao e dev, com dev como branch padrão;
- * - branches protegidas (ninguém faz push direto; merge em dev por Developers,
- *   em homologacao e main só por Maintainers);
+ * - branches producao e homologacao, com homologacao como branch padrão;
+ * - branches protegidas (ninguém faz push direto; merge em homologacao por
+ *   Developers e Maintainers, em producao só por Maintainers);
  * - tags v* protegidas (só Maintainers criam);
  * - opções de merge request (merge commit, squash sugerido, apagar a branch
  *   depois do merge, threads resolvidas antes do merge);
  * - README no modelo da documentação, já com o nome do sistema e os links;
  * - descrição de cada projeto igual ao título do README;
  * - modelo de descrição de merge request em .gitlab/merge_request_templates;
- * - Wiki ligada só na API;
+ * - Wiki ligada só na execução;
  * - avatar no subgrupo e nos três projetos (opcional).
  *
  * Uso (PowerShell):
@@ -50,9 +50,8 @@ const DEVELOPER = 30
 const MAINTAINER = 40
 
 const BRANCHES = [
-  { nome: 'main', merge: MAINTAINER },
-  { nome: 'homologacao', merge: MAINTAINER },
-  { nome: 'dev', merge: DEVELOPER }
+  { nome: 'producao', merge: MAINTAINER },
+  { nome: 'homologacao', merge: DEVELOPER }
 ]
 
 const PESO_MAXIMO_AVATAR = 200 * 1024
@@ -97,7 +96,7 @@ const MODELOS_README = {
 | **Dono do produto** | João Fictício (joao.ficticio@exemplo.gov.br) |
 | **Situação** | Em desenvolvimento |
 | **API** | [controle-vistorias-api](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-api) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 Aplicação web em React 18 + TypeScript + Vite. Este README cobre só o front. Para subir o sistema inteiro, veja o [projeto de execução](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao).
 
@@ -153,7 +152,7 @@ npm test
 | **Dono do produto** | João Fictício (joao.ficticio@exemplo.gov.br) |
 | **Situação** | Em desenvolvimento |
 | **Front** | [controle-vistorias-front](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-front) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 API em Java 17 + Spring Boot 3.2. Este README cobre só a API. Para subir o sistema inteiro, veja o [projeto de execução](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao).
 
@@ -221,7 +220,7 @@ A API responde em \`http://localhost:8080/health\`.
 | **Situação** | Em desenvolvimento |
 | **Front** | [controle-vistorias-front](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-front) |
 | **API** | [controle-vistorias-api](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-api) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 Este projeto reúne o que é preciso para subir o sistema completo. Front e API têm seus próprios READMEs, linkados abaixo.
 
@@ -378,19 +377,19 @@ async function criarProjeto({ nome, grupo, caminho, subgrupo, tipo, avatar }) {
     namespace_id: subgrupo.id,
     visibility: 'private',
     initialize_with_readme: true,
-    default_branch: 'main',
+    default_branch: 'producao',
     merge_method: 'merge',
     squash_option: 'default_on',
     remove_source_branch_after_merge: true,
     only_allow_merge_if_all_discussions_are_resolved: true,
-    wiki_access_level: tipo === 'api' ? 'enabled' : 'disabled'
+    wiki_access_level: tipo === 'execucao' ? 'enabled' : 'disabled'
   })
   const id = projeto.id
 
-  // README e modelo de MR entram em main antes das outras branches, para todas nascerem com eles.
+  // README e modelo de MR entram em producao antes de criar homologacao, para as duas nascerem com eles.
   console.log('  Adicionando o README e o modelo de merge request')
   await api('POST', `/projects/${id}/repository/commits`, {
-    branch: 'main',
+    branch: 'producao',
     commit_message: 'docs: adiciona README e modelo de merge request',
     actions: [
       { action: 'update', file_path: 'README.md', content: montarReadme({ nome, grupo, caminho, tipo }) },
@@ -398,12 +397,12 @@ async function criarProjeto({ nome, grupo, caminho, subgrupo, tipo, avatar }) {
     ]
   })
 
-  console.log('  Criando as branches homologacao e dev')
-  await api('POST', `/projects/${id}/repository/branches`, { branch: 'homologacao', ref: 'main' })
-  await api('POST', `/projects/${id}/repository/branches`, { branch: 'dev', ref: 'main' })
+  console.log('  Criando a branch homologacao')
+  await api('POST', `/projects/${id}/repository/branches`, { branch: 'homologacao', ref: 'producao' })
 
-  console.log('  Definindo dev como branch padrão')
-  await api('PUT', `/projects/${id}`, { default_branch: 'dev' })
+  // Toda branch nova sai de homologacao e volta para ela: assim o MR novo já aponta para lá.
+  console.log('  Definindo homologacao como branch padrão')
+  await api('PUT', `/projects/${id}`, { default_branch: 'homologacao' })
 
   console.log('  Protegendo as branches')
   for (const branch of BRANCHES) {

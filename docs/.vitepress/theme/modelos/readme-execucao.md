@@ -10,7 +10,7 @@
 | **Situação** | Em desenvolvimento |
 | **Front** | [controle-vistorias-front](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-front) |
 | **API** | [controle-vistorias-api](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-api) |
-| **Wiki** | [Wiki do sistema](https://outline.exemplo.gov.br/doc/controle-vistorias) |
+| **Wiki** | [Wiki do sistema](https://git.iti.gov.br/dafn/controle-vistorias/controle-vistorias-execucao/-/wikis/home) |
 
 Este projeto reúne o que é preciso para subir o sistema completo. Front e API têm seus próprios READMEs, linkados abaixo.
 

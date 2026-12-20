@@ -1,13 +1,13 @@
 # Estrutura no GitLab
 
-<p class="lead">Cada sistema tem um subgrupo próprio dentro do grupo dafn. O front-end, a API (back-end) e o projeto de execução, que sobe os dois juntos, ficam em projetos separados, dentro desse subgrupo.</p>
+<p class="lead">Cada sistema tem um subgrupo próprio dentro do grupo dafn, com o front-end, a API (back-end) e o projeto de execução, que sobe os dois juntos. A gestão cria e configura essa estrutura. Você recebe tudo pronto e preenche os modelos.</p>
 
 ```txt
 dafn/                          grupo da DAFN
 └── meu-sistema/               subgrupo do sistema
     ├── meu-sistema-front      front-end
     ├── meu-sistema-api        back-end (API)
-    └── meu-sistema-execucao   como subir o sistema inteiro
+    └── meu-sistema-execucao   como subir o sistema inteiro e a Wiki do sistema
 ```
 
 Projetos que não são de um sistema, como esta documentação, ficam direto no grupo dafn.
@@ -19,58 +19,71 @@ Projetos que não são de um sistema, como esta documentação, ficam direto no 
 - **Trabalho junto:** issues, milestones e boards do subgrupo mostram as tarefas de todos os projetos.
 - **Lista limpa:** o grupo dafn mostra um item por sistema, e não vários projetos soltos.
 
-## Como criar
+## O que já vem pronto
 
-Siga este padrão de escrita para o nome, o caminho e a descrição do subgrupo e dos projetos:
+| Item | Como vem |
+| --- | --- |
+| Projetos | `<sistema>-front`, `<sistema>-api` e `<sistema>-execucao`, com a descrição no padrão |
+| [README](./documentacao) | O modelo de cada projeto, com o nome do sistema e os links entre os projetos. O resto é do sistema fictício do modelo |
+| [Branches](/git/branches) | `homologacao` e `producao`, protegidas. `homologacao` é a padrão: todo MR novo já aponta para ela |
+| Merge requests | O modelo de descrição já preenche todo MR novo |
+| [Wiki](./documentacao#wiki) | Ligada no projeto `<sistema>-execucao`, ainda vazia. Os READMEs do front e da API já apontam para ela |
+| [Avatar](/design-system/imagem) | O mesmo no subgrupo e nos três projetos |
+| Membros | Você entra no subgrupo e tem acesso aos três projetos |
 
-| Item | Nome | Caminho (URL) | Descrição |
-| --- | --- | --- | --- |
-| Subgrupo | Nome do sistema: `Meu Sistema` | Em minúsculas, com hífen: `meu-sistema` | O que o sistema faz, em uma frase: `Emissão e consulta de certificados da AC Raiz` |
-| Front-end | `meu-sistema-front` | Igual ao nome | `Meu Sistema - front` |
-| Back-end | `meu-sistema-api` | Igual ao nome | `Meu Sistema - api` |
-| Execução | `meu-sistema-execucao` | Igual ao nome | `Meu Sistema - execução local` |
+Faltou algo da lista, ou o projeto ainda não existe? Fale com a gestão.
 
-A descrição dos projetos repete o título do [README](./documentacao#modelos) de cada um.
+## O que você preenche
 
-::: tip Por que repetir o nome do sistema nos projetos?
-Ao clonar, a pasta sai como `meu-sistema-api`, e não só `api`. Em merge requests, buscas e notificações o nome do projeto também aparece sozinho, sem o subgrupo.
-:::
+Os READMEs entram pelo caminho de toda mudança: uma branch nova, que sai de `homologacao` e volta por merge request. A Wiki é editada direto no GitLab.
 
-1. No grupo **dafn**, clique em **Novo subgrupo**.
-2. Preencha o nome do sistema, confira o caminho e preencha a descrição, como no quadro acima. Deixe a visibilidade como **Private**.
-3. Dentro do subgrupo, clique em **Novo projeto › Criar projeto em branco** e crie `<sistema>-front`, com a descrição do quadro.
-4. Repita o passo 3 para `<sistema>-api` e `<sistema>-execucao`.
-5. Coloque em cada projeto o [README](./documentacao#modelos) do modelo.
-6. Coloque o mesmo [avatar](./imagem) no subgrupo e nos três projetos. No subgrupo, o campo fica em **Settings › General › Group avatar**.
-7. Configure as [branches](/git/branches#como-configurar-no-gitlab), os [merge requests](/git/merge-requests#como-configurar-no-gitlab) e as [tags](/git/versionamento#como-configurar-no-gitlab) de cada projeto.
-8. Adicione as pessoas como membros do **subgrupo**, não de cada projeto.
+### README de cada projeto
 
-## Sistema que já existe
+Faça uma vez em cada um dos três projetos.
 
-Um projeto que já está direto no grupo dafn pode ser movido para o subgrupo do sistema:
+1. Clone o projeto. Ele já abre em `homologacao`:
 
-1. Crie o subgrupo, como em [Como criar](#como-criar).
-2. No projeto, vá em **Settings › General › Advanced › Transfer project** e escolha o subgrupo. É preciso ser Owner do projeto.
-3. Se o nome não seguir o padrão, ajuste em **Settings › General**: o nome do projeto e, em **Advanced › Change path**, o caminho.
-4. Em cada clone local, aponte para o novo endereço:
-
-```sh
-git remote set-url origin <novo endereço do projeto>
+```bash
+git clone <endereço do projeto>
+cd meu-sistema-front
 ```
 
-::: info Endereços antigos
-O GitLab redireciona o endereço antigo para o novo, mas o redirecionamento some se outro projeto for criado com o caminho antigo. Por isso, atualize os clones e os links da documentação.
-:::
+2. Crie a branch do README:
+
+```bash
+git switch -c docs/readme
+```
+
+3. Preencha o `README.md` com o [modelo do projeto](./documentacao#modelos): troque os dados do sistema fictício pelos do seu sistema e apague as linhas que não se aplicam.
+4. Teste o setup do zero, seguindo só o README.
+5. Faça o commit e envie a branch:
+
+```bash
+git add README.md
+git commit -m "docs: preenche o README"
+git push -u origin docs/readme
+```
+
+6. O terminal mostra o link para abrir o merge request. Abra, confira se o destino é `homologacao` e preencha a descrição do modelo.
+7. Outra pessoa do time revisa e faz o merge. A branch é apagada sozinha.
+
+### Wiki do sistema
+
+1. No projeto `<sistema>-execucao`, vá em **Plan › Wiki** e crie a página **home**.
+2. Preencha com o [modelo da Wiki](./documentacao#modelo-da-wiki) e salve.
+
+### Depois
+
+Toda mudança seguinte, seja funcionalidade, correção ou documentação, segue o mesmo caminho: branch nova a partir de `homologacao`, merge request e revisão. Veja o passo a passo em [Branches](/git/branches).
 
 ## Conferência
 
 <Conferencia>
 
-- O sistema tem um subgrupo com o nome dele, dentro do grupo dafn.
-- Dentro dele há `<sistema>-front`, `<sistema>-api` e `<sistema>-execucao`, e nada mais solto.
-- Cada projeto tem a descrição e o README do modelo.
-- Os caminhos estão em minúsculas, com hífen.
-- Subgrupo e projetos estão com o mesmo [avatar](./imagem).
-- Os membros foram adicionados no subgrupo.
+- Os três projetos estão no subgrupo do sistema e você tem acesso a eles.
+- Cada projeto tem só as branches `homologacao` e `producao`.
+- Os três READMEs foram preenchidos, sem dados do sistema fictício.
+- Cada README entrou por merge request para `homologacao`, revisado por outra pessoa.
+- A Wiki do `<sistema>-execucao` tem a página **home** preenchida.
 
 </Conferencia>

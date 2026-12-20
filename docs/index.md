@@ -5,31 +5,36 @@ title: Início
 hero:
   name: Squad COIAP
   text: Documentação de desenvolvimento
-  tagline: Padrões da DAFN para criar, configurar e publicar os sistemas da equipe.
+  tagline: Padrões da DAFN para preencher e manter os repositórios dos sistemas da equipe.
   actions:
     - theme: brand
-      text: Criando repositório
+      text: Começar pelo repositório
       link: /repositorio/estrutura
+    - theme: alt
+      text: Fluxo de branches
+      link: /git/branches
 
 features:
   - title: Estrutura no GitLab
-    details: Um subgrupo por sistema, com front-end, API e execução em projetos separados.
+    details: O que já vem pronto em cada sistema e o passo a passo para preencher os modelos.
     link: /repositorio/estrutura
     linkText: Ver a estrutura
   - title: Documentação
-    details: Modelos de README para o front-end e para a API, e o que fica no README e o que fica na Wiki.
+    details: Modelos dos três READMEs e da Wiki do sistema, com contexto de negócio, glossário e arquitetura C4.
     link: /repositorio/documentacao
     linkText: Ver os modelos
-  - title: Wiki
-    details: Modelo da Wiki do sistema, com contexto de negócio, glossário e arquitetura C4.
-    link: /repositorio/wiki
-    linkText: Ver o modelo
+  - title: Tipos de sistema
+    details: Interno ou externo, como cada um é e o cuidado com acessibilidade e celular nos sistemas do cidadão.
+    link: /design-system/tipos-de-sistema
+    linkText: Ver os tipos
   - title: Imagem do repositório
-    details: Modelo de imagem interno e externo, editável no Figma, para identificar o projeto no GitLab.
-    link: /repositorio/imagem
+    details: Como o avatar identifica cada sistema no GitLab, com exemplos de sistemas internos e externos.
+    link: /design-system/imagem
     linkText: Ver o padrão
-  - title: Branches <span class="selo-em-construcao">Em construção</span>
-    details: Uma branch fixa por ambiente e branches de tarefa que voltam por merge request.
+  - title: Branches
+    details: Só homologacao e producao. Toda mudança nasce numa branch nova e volta por merge request.
+    link: /git/branches
+    linkText: Ver o passo a passo
   - title: Commits <span class="selo-em-construcao">Em construção</span>
     details: Mensagens no padrão Conventional Commits, que já indicam o próximo número de versão.
   - title: Merge requests <span class="selo-em-construcao">Em construção</span>
