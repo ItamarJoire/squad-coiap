@@ -20,12 +20,11 @@ Pergunte quem vai usar. Se for só gente do ITI, entrando pelo Login Universal, 
 
 O **Login Universal** é a referência de sistema interno: telas de trabalho, feitas para quem usa o sistema todo dia. A tela abaixo segue o padrão dele, com nomes genéricos.
 
-<figure class="captura">
-
-![Exemplo de tela de sistema interno, com o cabeçalho, o menu lateral à esquerda, a busca e os cartões dos itens](/midias/design-system/sistema-interno.png)
-
-<figcaption>Exemplo de sistema interno, no padrão do Login Universal</figcaption>
-</figure>
+<ImagemAmpliavel
+  src="/midias/design-system/sistema-interno.png"
+  alt="Exemplo de tela de sistema interno, com o cabeçalho, o menu lateral à esquerda, a busca e os cartões dos itens"
+  legenda="Exemplo de sistema interno, no padrão do Login Universal"
+/>
 
 ### Como é
 
@@ -39,12 +38,11 @@ O **Login Universal** é a referência de sistema interno: telas de trabalho, fe
 
 O **Meu Certificado** é a referência de sistema externo: um serviço para o cidadão, que pode nunca ter visto o sistema antes. A tela abaixo segue o padrão dele, com nomes genéricos.
 
-<figure class="captura">
-
-![Exemplo de página inicial de sistema externo, com o cabeçalho do gov.br, o título do serviço, as perguntas frequentes e o rodapé do gov.br](/midias/design-system/sistema-externo.png)
-
-<figcaption>Exemplo de sistema externo, no padrão do Meu Certificado</figcaption>
-</figure>
+<ImagemAmpliavel
+  src="/midias/design-system/sistema-externo.png"
+  alt="Exemplo de página inicial de sistema externo, com o cabeçalho do gov.br, o título do serviço, as perguntas frequentes e o rodapé do gov.br"
+  legenda="Exemplo de sistema externo, no padrão do Meu Certificado"
+/>
 
 ### Como é
 

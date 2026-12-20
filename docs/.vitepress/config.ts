@@ -26,7 +26,7 @@ export default defineConfig({
   title: nome,
   // Aba no padrão dos sistemas da DAFN: "Página • Sistema - ITI"
   titleTemplate: `:title • ${nome} - ITI`,
-  description: 'Padrões da COIAP/DAFN para preencher e manter os repositórios dos sistemas da equipe.',
+  description: 'Padrões da COIAP/DAFN para desenvolver os sistemas: documentação, banco de dados, Design System e fluxo no Git.',
   base,
   // O head não recebe o base sozinho, por isso o caminho vai montado.
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],

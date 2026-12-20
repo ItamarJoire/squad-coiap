@@ -5,7 +5,7 @@ title: Início
 hero:
   name: Squad COIAP
   text: Documentação de desenvolvimento
-  tagline: Padrões da DAFN para preencher e manter os repositórios dos sistemas da equipe.
+  tagline: Os padrões da equipe para desenvolver os sistemas da DAFN.
   actions:
     - theme: brand
       text: Começar pela documentação

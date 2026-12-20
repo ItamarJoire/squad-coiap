@@ -573,20 +573,3 @@
 .VPFeature:has(.selo-em-construcao) .box {
   opacity: 0.6;
 }
-
-/* Captura de tela com legenda (Tipos de sistema) */
-.vp-doc .captura {
-  margin: 24px 0;
-}
-
-.vp-doc .captura img {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-}
-
-.vp-doc .captura figcaption {
-  margin-top: 8px;
-  font-size: var(--font-size-scale-down-01);
-  color: var(--vp-c-text-2);
-  text-align: center;
-}
